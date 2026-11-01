@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://hotelurmia.ir',
+  site: 'https://urmiahotelbooking.ir',
   output: 'static',
   integrations: [tailwind(), sitemap()],
 });
