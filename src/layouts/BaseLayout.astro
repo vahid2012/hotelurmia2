@@ -1,6 +1,8 @@
+
 ---
 import SEO from '../components/SEO.astro';
 import FloatingContact from '../components/FloatingContact.astro';
+import BrandLogo from '../components/BrandLogo.astro';
 import { BUSINESS, HOTELS, BLOG_POSTS } from '../data/site';
 
 export interface Props {
@@ -12,80 +14,355 @@ export interface Props {
 }
 
 const { title, description, path, image, schema } = Astro.props;
+
+const navigation = [
+  { label: 'صفحه اصلی', href: '/' },
+  { label: 'هتل‌های ارومیه', href: '/hotels' },
+  { label: 'تورهای گردشگری', href: '/tours/urmia-van-combined-tour' },
+  { label: 'رستوران‌ها', href: '/restaurants/best-urmia-restaurants' },
+  { label: 'حمل‌ونقل', href: '/transport/urmia-vehicle-rental' },
+  { label: 'مجله گردشگری', href: '/blog' },
+  { label: 'درباره ما', href: '/about' },
+  { label: 'تماس با ما', href: '/contact' },
+];
+
+const phoneLink = `tel:${BUSINESS.phoneIntl}`;
+const whatsappLink = `https://wa.me/${BUSINESS.whatsapp.replace(/\D/g, '')}`;
 ---
+
 <!doctype html>
 <html lang="fa" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="a210cmzejXegDIoFbuxMdrxD1_YWZFDGbX_Y5t-vDZk" />
-    <SEO title={title} description={description} path={path} image={image} schema={schema} />
+
+    <SEO
+      title={title}
+      description={description}
+      path={path}
+      image={image}
+      schema={schema}
+    />
+
     <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+    <link
+      href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :global(html) {
+        scroll-behavior: smooth;
+      }
+
+      :global(body) {
+        font-family: 'Vazirmatn', sans-serif;
+      }
+
+      .nav-link {
+        position: relative;
+        transition: color 0.2s ease;
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        bottom: -7px;
+        width: 0;
+        height: 2px;
+        background: #0f766e;
+        transition: width 0.25s ease;
+      }
+
+      .nav-link:hover {
+        color: #0f766e;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      .mobile-menu[hidden] {
+        display: none;
+      }
+
+      .footer-link {
+        transition: color 0.2s ease, padding-right 0.2s ease;
+      }
+
+      .footer-link:hover {
+        color: white;
+        padding-right: 5px;
+      }
+    </style>
   </head>
-  <body class="font-vazir bg-sand-50 text-gray-800 antialiased min-h-screen flex flex-col">
-    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-sand-200">
-      <nav class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-        <a href="/" class="flex items-center gap-2 font-bold text-brand-700 text-lg">
-          <span class="inline-block w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center">آ</span>
-          آکای تراول
-        </a>
-        <ul class="hidden md:flex items-center gap-5 text-sm">
-          <li><a href="/" class="hover:text-brand-600 transition-colors">خانه</a></li>
-          <li><a href="/hotels" class="hover:text-brand-600 transition-colors">هتل‌ها</a></li>
-          <li><a href="/tours/urmia-van-combined-tour" class="hover:text-brand-600 transition-colors">تورها</a></li>
-          <li><a href="/restaurants/best-urmia-restaurants" class="hover:text-brand-600 transition-colors">رستوران‌ها</a></li>
-          <li><a href="/transport/urmia-vehicle-rental" class="hover:text-brand-600 transition-colors">حمل‌ونقل</a></li>
-          <li><a href="/blog" class="hover:text-brand-600 transition-colors">بلاگ</a></li>
-          <li><a href="/contact" class="hover:text-brand-600 transition-colors">تماس</a></li>
-        </ul>
-        <a href={`tel:${BUSINESS.phoneIntl}`} class="text-sm font-semibold text-brand-700 md:hidden">تماس</a>
-      </nav>
+
+  <body class="bg-sand-50 text-gray-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4">
+        <nav class="min-h-[76px] flex items-center justify-between gap-4" aria-label="منوی اصلی">
+
+          <BrandLogo />
+
+          <!-- Desktop Navigation -->
+          <div class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700">
+            {navigation.map((item) => (
+              <a class="nav-link py-2" href={item.href}>
+                {item.label}
+              </a>
+            ))}
+          </div>
+
+          <!-- Desktop Contact -->
+          <div class="hidden lg:flex items-center gap-2">
+            <a
+              href={phoneLink}
+              class="inline-flex items-center gap-2 rounded-xl bg-slate-100 px-4 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-200 transition"
+            >
+              <span aria-hidden="true">☎</span>
+              تماس
+            </a>
+
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-800 transition"
+            >
+              <span aria-hidden="true">◉</span>
+              واتساپ
+            </a>
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobile-menu-button"
+            type="button"
+            class="lg:hidden flex items-center justify-center w-11 h-11 rounded-xl bg-slate-100 text-slate-800 hover:bg-slate-200 transition"
+            aria-label="باز کردن منو"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <svg id="menu-open-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+            </svg>
+            <svg id="menu-close-icon" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Mobile Navigation -->
+      <div id="mobile-menu" class="mobile-menu lg:hidden bg-white border-t border-slate-100 shadow-xl" hidden>
+        <div class="max-w-7xl mx-auto px-4 py-4">
+          <nav class="grid grid-cols-2 gap-2" aria-label="منوی موبایل">
+            {navigation.map((item) => (
+              <a
+                href={item.href}
+                class="rounded-xl bg-slate-50 px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-teal-50 hover:text-teal-800 transition"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div class="grid grid-cols-2 gap-2 mt-4">
+            <a
+              href={phoneLink}
+              class="text-center rounded-xl bg-slate-800 text-white py-3 font-bold text-sm"
+            >
+              تماس تلفنی
+            </a>
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-center rounded-xl bg-teal-700 text-white py-3 font-bold text-sm"
+            >
+              ارتباط واتساپ
+            </a>
+          </div>
+        </div>
+      </div>
     </header>
 
-    <main class="flex-1">
+    <!-- Main Content -->
+    <main id="main-content" class="flex-1">
       <slot />
     </main>
 
-    <footer class="bg-gray-900 text-gray-300 mt-12">
-      <div class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
-        <div>
-          <h3 class="text-white font-bold mb-3">{BUSINESS.name}</h3>
-          <p class="leading-7 text-gray-400">مجوز: {BUSINESS.license}</p>
-          <p class="leading-7 text-gray-400">{BUSINESS.address}</p>
+    <!-- Footer -->
+    <footer class="mt-16 bg-slate-950 text-slate-300">
+
+      <div class="max-w-7xl mx-auto px-4 pt-14 pb-10">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+          <!-- Brand -->
+          <div>
+            <BrandLogo light />
+
+            <p class="mt-5 text-sm leading-8 text-slate-400">
+              آکای تراول، همراه شما برای رزرو هتل در ارومیه، برنامه‌ریزی سفر،
+              تورهای گردشگری و تجربه‌ای مطمئن از اقامت در شمال‌غرب ایران.
+            </p>
+
+            <p class="mt-3 text-xs leading-7 text-slate-500">
+              {BUSINESS.license}
+            </p>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h3 class="text-white font-bold text-base mb-5">دسترسی سریع</h3>
+
+            <ul class="space-y-3 text-sm">
+              <li><a href="/" class="footer-link">صفحه اصلی</a></li>
+              <li><a href="/hotels" class="footer-link">رزرو هتل‌های ارومیه</a></li>
+              <li><a href="/tours/urmia-van-combined-tour" class="footer-link">تور ارومیه به وان</a></li>
+              <li><a href="/tours/urmia-cultural-historical-tour" class="footer-link">تور فرهنگی ارومیه</a></li>
+              <li><a href="/blog" class="footer-link">مجله گردشگری</a></li>
+              <li><a href="/contact" class="footer-link">تماس با آکای تراول</a></li>
+            </ul>
+          </div>
+
+          <!-- Hotels -->
+          <div>
+            <h3 class="text-white font-bold text-base mb-5">هتل‌های ارومیه</h3>
+
+            <ul class="space-y-3 text-sm">
+              {HOTELS.slice(0, 6).map((hotel) => (
+                <li>
+                  <a href={`/hotels/${hotel.slug}`} class="footer-link">
+                    {hotel.nameFa}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Contact -->
+          <div>
+            <h3 class="text-white font-bold text-base mb-5">ارتباط با ما</h3>
+
+            <ul class="space-y-4 text-sm leading-7">
+              <li>
+                <span class="block text-slate-500 text-xs mb-1">تلفن دفتر</span>
+                <a href={phoneLink} dir="ltr" class="text-white font-bold">
+                  {BUSINESS.phone}
+                </a>
+              </li>
+
+              <li>
+                <span class="block text-slate-500 text-xs mb-1">آدرس</span>
+                <span>{BUSINESS.address}</span>
+              </li>
+
+              <li>
+                <a
+                  href={whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center rounded-xl bg-teal-700 px-5 py-3 text-white font-bold hover:bg-teal-600 transition"
+                >
+                  گفتگو در واتساپ
+                </a>
+              </li>
+
+              <li>
+                <a
+                  href="https://instagram.com/akay.iran.travel"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-slate-300 hover:text-white transition"
+                >
+                  اینستاگرام آکای تراول
+                </a>
+              </li>
+            </ul>
+          </div>
+
         </div>
-        <div>
-          <h3 class="text-white font-bold mb-3">لینک‌های سریع</h3>
-          <ul class="space-y-2">
-            <li><a href="/" class="hover:text-white">خانه</a></li>
-            <li><a href="/hotels" class="hover:text-white">هتل‌های ارومیه</a></li>
-            <li><a href="/tours/urmia-van-combined-tour" class="hover:text-white">تور ارومیه به وان</a></li>
-            <li><a href="/tours/urmia-cultural-historical-tour" class="hover:text-white">تور فرهنگی ارومیه</a></li>
-            <li><a href="/contact" class="hover:text-white">تماس با ما</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="text-white font-bold mb-3">هتل‌ها</h3>
-          <ul class="space-y-2">
-            {HOTELS.slice(0, 6).map((h) => (
-              <li><a href={`/hotels/${h.slug}`} class="hover:text-white">{h.nameFa}</a></li>
+
+        <!-- Recent Articles -->
+        <div class="mt-12 pt-8 border-t border-slate-800">
+          <h3 class="text-white font-bold mb-4">مطالب خواندنی گردشگری</h3>
+
+          <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-400">
+            {BLOG_POSTS.slice(0, 5).map((post) => (
+              <a href={`/blog/${post.slug}`} class="hover:text-white transition">
+                {post.title}
+              </a>
             ))}
-          </ul>
+          </div>
         </div>
-        <div>
-          <h3 class="text-white font-bold mb-3">مقالات</h3>
-          <ul class="space-y-2">
-            {BLOG_POSTS.slice(0, 5).map((b) => (
-              <li><a href={`/blog/${b.slug}`} class="hover:text-white">{b.title}</a></li>
-            ))}
-          </ul>
+
+      </div>
+
+      <!-- Copyright -->
+      <div class="border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <p>
+            © {new Date().getFullYear()} {BUSINESS.name} — تمامی حقوق محفوظ است.
+          </p>
+
+          <a href="/" class="hover:text-white transition" dir="ltr">
+            {BUSINESS.domain}
+          </a>
         </div>
       </div>
-      <div class="border-t border-gray-800 py-4 text-center text-xs text-gray-500">
-        © {BUSINESS.name} — {BUSINESS.domain}
-      </div>
+
     </footer>
 
     <FloatingContact />
+
+    <script>
+      const menuButton = document.getElementById('mobile-menu-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-open-icon');
+      const closeIcon = document.getElementById('menu-close-icon');
+
+      if (menuButton && mobileMenu && openIcon && closeIcon) {
+        const closeMenu = () => {
+          mobileMenu.hidden = true;
+          menuButton.setAttribute('aria-expanded', 'false');
+          menuButton.setAttribute('aria-label', 'باز کردن منو');
+          openIcon.classList.remove('hidden');
+          closeIcon.classList.add('hidden');
+        };
+
+        menuButton.addEventListener('click', () => {
+          const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+
+          if (isOpen) {
+            closeMenu();
+          } else {
+            mobileMenu.hidden = false;
+            menuButton.setAttribute('aria-expanded', 'true');
+            menuButton.setAttribute('aria-label', 'بستن منو');
+            openIcon.classList.add('hidden');
+            closeIcon.classList.remove('hidden');
+          }
+        });
+
+        mobileMenu.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', closeMenu);
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') closeMenu();
+        });
+
+        window.addEventListener('resize', () => {
+          if (window.innerWidth >= 1024) closeMenu();
+        });
+      }
+    </script>
+
   </body>
 </html>
