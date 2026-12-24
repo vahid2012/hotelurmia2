@@ -1,0 +1,48 @@
+
+---
+interface Props {
+  light?: boolean;
+  compact?: boolean;
+}
+
+const { light = false, compact = false } = Astro.props;
+---
+
+<a
+  href="/"
+  class={`inline-flex items-center gap-3 group ${light ? 'text-white' : 'text-slate-900'}`}
+  aria-label="آکای تراول، صفحه اصلی"
+>
+  <svg
+    viewBox="0 0 64 64"
+    class="w-11 h-11 shrink-0 transition-transform duration-300 group-hover:scale-105"
+    role="img"
+    aria-label="نشان آکای تراول"
+  >
+    <defs>
+      <linearGradient id="akay-gradient" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0F766E" />
+        <stop offset="100%" stop-color="#164E63" />
+      </linearGradient>
+    </defs>
+    <rect x="2" y="2" width="60" height="60" rx="19" fill="url(#akay-gradient)" />
+    <path
+      d="M17 43 L29 18 Q31 14 33 18 L47 43 M23 32 H41"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="4.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <circle cx="47" cy="17" r="4" fill="#D6B46A" />
+  </svg>
+
+  {!compact && (
+    <span class="flex flex-col leading-tight">
+      <span class="text-lg font-black tracking-tight">آکای تراول</span>
+      <span class={`mt-1 text-[10px] tracking-wide ${light ? 'text-slate-300' : 'text-slate-500'}`}>
+        سفر، اقامت و تجربه‌ای مطمئن
+      </span>
+    </span>
+  )}
+</a>
