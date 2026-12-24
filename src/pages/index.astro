@@ -2,6 +2,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ReservationButtons from '../components/ReservationButtons.astro';
+import TravelIllustration from '../components/TravelIllustration.astro';
 import { BUSINESS, HOTELS, BLOG_POSTS, SERVICES } from '../data/site';
 
 const title = 'رزرو هتل ارومیه | معرفی بهترین هتل‌های ارومیه | Akay Travel';
@@ -20,7 +21,7 @@ const agencySchema = {
     streetAddress: BUSINESS.address
   },
   url: BUSINESS.siteUrl,
-  sameAs: [BUSINESS.instagramUrl],
+  sameAs: [BUSINESS.instagramUrl]
 };
 
 const advantages = [
@@ -48,19 +49,18 @@ const advantages = [
 ---
 
 <BaseLayout title={title} description={description} path="/" schema={agencySchema}>
-
   <main dir="rtl">
 
     <!-- HERO -->
     <section class="hero">
-      <img
-        src="/images/hero-urmia.webp"
-        alt="نمایی از ارومیه، مقصد گردشگری و اقامت در آذربایجان غربی"
-        width="1920"
-        height="1000"
-        fetchpriority="high"
-        class="hero-image"
-      />
+      <div class="hero-art">
+        <TravelIllustration
+          variant="hero"
+          title="ارومیه، مقصد سفر شما"
+          subtitle="رزرو هتل و تجربه گردشگری در آذربایجان غربی"
+          index={0}
+        />
+      </div>
 
       <div class="hero-overlay"></div>
 
@@ -104,10 +104,8 @@ const advantages = [
       </div>
     </section>
 
-
     <!-- INTRO -->
     <section class="intro-section section-wrap">
-
       <div class="intro-heading">
         <span class="eyebrow">YOUR STAY STARTS HERE</span>
         <h2>برای اقامت در ارومیه آماده‌اید؟</h2>
@@ -120,13 +118,10 @@ const advantages = [
       <a href="/hotels" class="text-link">
         مشاهده تمام هتل‌ها <span>←</span>
       </a>
-
     </section>
-
 
     <!-- HOTELS -->
     <section class="section-wrap hotels-section" id="hotels">
-
       <div class="section-heading">
         <div>
           <span class="eyebrow">SELECT YOUR STAY</span>
@@ -140,17 +135,14 @@ const advantages = [
       </div>
 
       <div class="hotel-grid">
-
-        {HOTELS.map((h) => (
+        {HOTELS.map((h, index) => (
           <article class="hotel-card">
-
             <a href={`/hotels/${h.slug}`} class="hotel-image-wrap">
-              <img
-                src={h.image}
-                alt={`تصاویر و معرفی ${h.nameFa} در ارومیه`}
-                width="500"
-                height="340"
-                loading="lazy"
+              <TravelIllustration
+                variant="hotel"
+                title={h.nameFa}
+                subtitle="معرفی و رزرو هتل در ارومیه"
+                index={index + 1}
               />
               <span class="hotel-image-label">URMIA HOTEL</span>
             </a>
@@ -167,10 +159,8 @@ const advantages = [
                 <span>←</span>
               </a>
             </div>
-
           </article>
         ))}
-
       </div>
 
       <div class="mobile-center">
@@ -178,19 +168,21 @@ const advantages = [
           مشاهده فهرست کامل هتل‌ها
         </a>
       </div>
-
     </section>
-
 
     <!-- BRAND EXPERIENCE -->
     <section class="brand-section">
-
       <div class="brand-inner">
-
         <div class="brand-visual">
           <div class="brand-logo-box">
-            <svg viewBox="0 0 100 100" aria-label="Akay Travel Logo">
-              <rect x="3" y="3" width="94" height="94" rx="25" fill="#C69A63"/>
+            <svg viewBox="0 0 100 100" role="img" aria-label="Akay Travel Logo">
+              <defs>
+                <linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#D9B77F"/>
+                  <stop offset="100%" stop-color="#A77D4D"/>
+                </linearGradient>
+              </defs>
+              <rect x="3" y="3" width="94" height="94" rx="25" fill="url(#brandGradient)"/>
               <path d="M22 75V39L50 19L78 39V75H22Z"
                 fill="none" stroke="#101C2C" stroke-width="3"/>
               <path d="M38 75V55Q38 43 50 43Q62 43 62 55V75"
@@ -229,14 +221,11 @@ const advantages = [
             <span>←</span>
           </a>
         </div>
-
       </div>
     </section>
 
-
     <!-- ADVANTAGES -->
     <section class="section-wrap advantages-section">
-
       <div class="center-heading">
         <span class="eyebrow">WHY CHOOSE US</span>
         <h2>تجربه‌ای بهتر برای سفر به ارومیه</h2>
@@ -252,14 +241,11 @@ const advantages = [
           </article>
         ))}
       </div>
-
     </section>
-
 
     <!-- SERVICES -->
     <section class="services-section">
       <div class="section-wrap">
-
         <div class="section-heading">
           <div>
             <span class="eyebrow">TRAVEL SERVICES</span>
@@ -269,8 +255,16 @@ const advantages = [
         </div>
 
         <div class="services-grid">
-          {SERVICES.map((s) => (
+          {SERVICES.map((s, index) => (
             <a href={`/${s.slug}`} class="service-card">
+              <div class="service-art">
+                <TravelIllustration
+                  variant="service"
+                  title={s.title}
+                  subtitle="AKAY TRAVEL"
+                  index={index + 20}
+                />
+              </div>
               <span class="service-arrow">↗</span>
               <h3>{s.title}</h3>
               <p>{s.excerpt}</p>
@@ -278,15 +272,12 @@ const advantages = [
             </a>
           ))}
         </div>
-
       </div>
     </section>
-
 
     <!-- DESTINATION -->
     <section class="destination-section">
       <div class="destination-inner">
-
         <div class="destination-content">
           <span class="eyebrow">DISCOVER WEST AZERBAIJAN</span>
 
@@ -312,14 +303,11 @@ const advantages = [
           <span class="destination-name">URMIA</span>
           <span class="destination-sub">WEST AZERBAIJAN</span>
         </div>
-
       </div>
     </section>
 
-
     <!-- BLOG -->
     <section class="section-wrap blog-section">
-
       <div class="section-heading">
         <div>
           <span class="eyebrow">TRAVEL INSPIRATION</span>
@@ -333,15 +321,14 @@ const advantages = [
       </div>
 
       <div class="blog-grid">
-        {BLOG_POSTS.slice(0, 4).map((b) => (
+        {BLOG_POSTS.slice(0, 4).map((b, index) => (
           <article class="blog-card">
             <a href={`/blog/${b.slug}`} class="blog-image">
-              <img
-                src={b.image}
-                alt={b.title}
-                width="500"
-                height="320"
-                loading="lazy"
+              <TravelIllustration
+                variant="blog"
+                title={b.title}
+                subtitle={b.category}
+                index={index + 40}
               />
             </a>
 
@@ -357,14 +344,11 @@ const advantages = [
           </article>
         ))}
       </div>
-
     </section>
-
 
     <!-- RESERVATION CTA -->
     <section class="reservation-section">
       <div class="reservation-inner">
-
         <div>
           <span class="eyebrow">READY TO PLAN YOUR STAY?</span>
           <h2>برای رزرو هتل در ارومیه راهنمایی می‌خواهید؟</h2>
@@ -377,10 +361,8 @@ const advantages = [
         <div class="reservation-action">
           <ReservationButtons pageName="صفحه اصلی" />
         </div>
-
       </div>
     </section>
-
   </main>
 
   <style>
@@ -390,7 +372,6 @@ const advantages = [
 
     main {
       --navy: #101c2c;
-      --navy-light: #1c3048;
       --gold: #c69a63;
       --cream: #f6f4ef;
       --text: #283649;
@@ -406,7 +387,7 @@ const advantages = [
 
     .hero {
       position: relative;
-      min-height: 620px;
+      min-height: 650px;
       display: flex;
       align-items: center;
       background: var(--navy);
@@ -414,23 +395,21 @@ const advantages = [
       overflow: hidden;
     }
 
-    .hero-image {
+    .hero-art {
       position: absolute;
       inset: 0;
+    }
+
+    .hero-art :global(svg) {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center;
+      display: block;
     }
 
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        90deg,
-        rgba(9, 21, 35, .40),
-        rgba(9, 21, 35, .94)
-      );
+      background: linear-gradient(90deg, rgba(9,21,35,.35), rgba(9,21,35,.93));
     }
 
     .hero-content {
@@ -439,7 +418,6 @@ const advantages = [
       width: min(1160px, calc(100% - 40px));
       margin: auto;
       padding: 100px 0 115px;
-      max-width: 1160px;
     }
 
     .hero-label,
@@ -510,7 +488,8 @@ const advantages = [
       transition: .25s ease;
     }
 
-    .btn-primary {
+    .btn-primary,
+    .btn-gold {
       background: var(--gold);
       color: var(--navy);
     }
@@ -626,16 +605,19 @@ const advantages = [
       gap: 22px;
     }
 
-    .hotel-card {
+    .hotel-card,
+    .blog-card {
       background: white;
       border: 1px solid #eae7df;
       border-radius: 12px;
       overflow: hidden;
       transition: .3s ease;
+      min-width: 0;
     }
 
-    .hotel-card:hover {
-      transform: translateY(-6px);
+    .hotel-card:hover,
+    .blog-card:hover {
+      transform: translateY(-5px);
       box-shadow: 0 18px 40px rgba(16,28,44,.09);
     }
 
@@ -648,17 +630,11 @@ const advantages = [
       background: var(--cream);
     }
 
-    .hotel-image-wrap img,
-    .blog-image img {
+    .hotel-image-wrap :global(svg),
+    .blog-image :global(svg) {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      transition: transform .5s ease;
-    }
-
-    .hotel-card:hover img,
-    .blog-card:hover img {
-      transform: scale(1.06);
+      display: block;
     }
 
     .hotel-image-label {
@@ -794,11 +770,6 @@ const advantages = [
       margin-left: 10px;
     }
 
-    .btn-gold {
-      background: var(--gold);
-      color: var(--navy);
-    }
-
     .advantages-section {
       padding-top: 100px;
       padding-bottom: 100px;
@@ -864,17 +835,32 @@ const advantages = [
       display: block;
       position: relative;
       background: white;
-      padding: 27px 22px;
+      padding: 18px 18px 25px;
       border-radius: 10px;
       border: 1px solid #ebe6dd;
       text-decoration: none;
       color: var(--navy);
       transition: .25s ease;
+      min-width: 0;
     }
 
     .service-card:hover {
       border-color: var(--gold);
       transform: translateY(-4px);
+    }
+
+    .service-art {
+      height: 125px;
+      overflow: hidden;
+      border-radius: 7px;
+      margin-bottom: 18px;
+      background: var(--cream);
+    }
+
+    .service-art :global(svg) {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .service-arrow {
@@ -886,7 +872,7 @@ const advantages = [
       background: #f8f1e7;
       color: #a77d4d;
       border-radius: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 15px;
     }
 
     .service-card h3 {
@@ -978,13 +964,6 @@ const advantages = [
       padding-bottom: 100px;
     }
 
-    .blog-card {
-      border: 1px solid #eae7df;
-      border-radius: 12px;
-      overflow: hidden;
-      background: white;
-    }
-
     .blog-image {
       height: 185px;
     }
@@ -1060,11 +1039,7 @@ const advantages = [
       }
 
       .hero-overlay {
-        background: linear-gradient(
-          0deg,
-          rgba(9,21,35,.97),
-          rgba(9,21,35,.65)
-        );
+        background: linear-gradient(0deg, rgba(9,21,35,.97), rgba(9,21,35,.65));
       }
 
       .hero-content {
@@ -1179,11 +1154,15 @@ const advantages = [
       }
 
       .service-card {
-        padding: 19px 13px;
+        padding: 14px 13px 19px;
       }
 
       .service-card h3 {
         font-size: 14px;
+      }
+
+      .service-art {
+        height: 105px;
       }
 
       .destination-decoration {
@@ -1222,5 +1201,4 @@ const advantages = [
       }
     }
   </style>
-
 </BaseLayout>
