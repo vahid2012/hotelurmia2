@@ -1,19 +1,32 @@
+
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import TravelIllustration from '../../components/TravelIllustration.astro';
 import ReservationButtons from '../../components/ReservationButtons.astro';
-import { HOTELS, BLOG_POSTS } from '../../data/site';
+import { HOTELS, BLOG_POSTS, BUSINESS } from '../../data/site';
 import { HOTEL_CONTENT } from '../../data/hotel-content';
 
 export async function getStaticPaths() {
-  return HOTELS.map((h) => ({ params: { slug: h.slug }, props: { hotel: h } }));
+  return HOTELS.map((hotel) => ({
+    params: { slug: hotel.slug },
+    props: { hotel },
+  }));
 }
 
 const { hotel } = Astro.props;
 const content = HOTEL_CONTENT[hotel.slug];
-const related = BLOG_POSTS.filter((b) => !hotel.externalLinks?.some((l) => l.anchor.includes(b.title))).slice(0, 3);
 
-const title = `${hotel.tagline} | آکای تراول`;
+if (!content) {
+  throw new Error(`محتوای هتل "${hotel.slug}" در HOTEL_CONTENT تعریف نشده است.`);
+}
+
+const related = BLOG_POSTS
+  .filter((b) => !hotel.externalLinks?.some((l) => l.anchor.includes(b.title)))
+  .slice(0, 3);
+
+const title = `${hotel.tagline} | رزرو هتل با آکای تراول`;
 const description = hotel.excerpt.slice(0, 155);
+const pageUrl = `${BUSINESS.siteUrl.replace(/\/+$/, '')}/hotels/${hotel.slug}`;
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -21,7 +34,10 @@ const faqSchema = {
   mainEntity: content.faq.map((f) => ({
     '@type': 'Question',
     name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.a,
+    },
   })),
 };
 
@@ -29,86 +45,663 @@ const hotelSchema = {
   '@context': 'https://schema.org',
   '@type': 'Hotel',
   name: hotel.nameFa,
-  image: hotel.image,
   description: hotel.excerpt,
-  ...(hotel.star ? { starRating: { '@type': 'Rating', ratingValue: String(hotel.star) } } : {}),
-  url: `https://hotelurmia.ir/hotels/${hotel.slug}`,
+  url: pageUrl,
+  ...(hotel.star
+    ? {
+        starRating: {
+          '@type': 'Rating',
+          ratingValue: String(hotel.star),
+          bestRating: '5',
+        },
+      }
+    : {}),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'صفحه اصلی',
+      item: BUSINESS.siteUrl,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'هتل‌های ارومیه',
+      item: `${BUSINESS.siteUrl}/hotels`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: hotel.nameFa,
+      item: pageUrl,
+    },
+  ],
 };
 ---
-<BaseLayout title={title} description={description} path={`/hotels/${hotel.slug}`} image={hotel.image} schema={[hotelSchema, faqSchema]}>
-  <article class="max-w-4xl mx-auto px-4 py-10">
-    <!-- TODO: replace with real photo -->
-    <img src={hotel.image} alt={`${hotel.nameFa} — نمای بیرونی هتل در ارومیه`} width="1200" height="630" class="w-full h-64 md:h-80 object-cover rounded-2xl mb-6" fetchpriority="high" />
-    <h1 class="text-2xl md:text-3xl font-bold text-brand-800 mb-3">{hotel.tagline}</h1>
-    {hotel.star && <p class="text-amber-600 text-lg mb-3">{'★'.repeat(hotel.star)}</p>}
-    <p class="text-gray-700 leading-8 mb-6">{content.intro}</p>
 
-    <div class="space-y-8 mb-8">
-      {content.sections.map((s) => (
-        <section>
-          <h2 class="text-xl font-bold text-brand-700 mb-3">{s.heading}</h2>
-          <p class="text-gray-700 leading-8 mb-4">{s.body}</p>
-          {s.image && (
-            <>
-              <!-- TODO: replace with real photo -->
-              <img src={s.image} alt={s.imageAlt} width="800" height="500" class="w-full h-56 object-cover rounded-xl" loading="lazy" />
-            </>
+<BaseLayout
+  title={title}
+  description={description}
+  path={`/hotels/${hotel.slug}`}
+  schema={[hotelSchema, faqSchema, breadcrumbSchema]}
+>
+  <article class="hotel-page">
+
+    <!-- Hero -->
+    <section class="hotel-hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <nav class="breadcrumbs" aria-label="مسیر صفحه">
+            <a href="/">خانه</a>
+            <span>/</span>
+            <a href="/hotels">هتل‌های ارومیه</a>
+            <span>/</span>
+            <span>{hotel.nameFa}</span>
+          </nav>
+
+          <span class="eyebrow">AKAY TRAVEL · HOTEL GUIDE</span>
+
+          <h1>{hotel.tagline}</h1>
+
+          {hotel.star && (
+            <div class="hero-stars" aria-label={`${hotel.star} ستاره`}>
+              {'★'.repeat(hotel.star)}
+            </div>
           )}
+
+          <p class="hero-description">{hotel.excerpt}</p>
+
+          <div class="hero-actions">
+            <a href="#reservation" class="primary-button">درخواست رزرو هتل</a>
+            <a href="/hotels" class="outline-button">مشاهده سایر هتل‌ها</a>
+          </div>
+
+          <div class="hero-contact">
+            <span>مشاوره و راهنمایی رزرو</span>
+            <a href={`tel:${BUSINESS.phoneIntl}`}>{BUSINESS.phoneDisplay}</a>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <TravelIllustration
+            variant="hotel"
+            title={hotel.nameFa}
+            subtitle="اقامت در ارومیه"
+            index={0}
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="content-section introduction">
+      <div class="section-label">HOTEL INTRODUCTION</div>
+      <h2>معرفی {hotel.nameFa}</h2>
+      <p>{content.intro}</p>
+    </section>
+
+    <!-- Hotel content sections -->
+    <div class="content-section hotel-details">
+      {content.sections.map((s, i) => (
+        <section class="detail-section">
+          <div class="detail-copy">
+            <span class="detail-number">{String(i + 1).padStart(2, '0')}</span>
+            <h2>{s.heading}</h2>
+            <p>{s.body}</p>
+          </div>
+
+          <div class="detail-art">
+            <TravelIllustration
+              variant="hotel"
+              title={hotel.nameFa}
+              subtitle={s.heading}
+              index={i + 1}
+            />
+          </div>
         </section>
       ))}
     </div>
 
-    <section class="bg-white rounded-2xl p-5 border border-sand-200 mb-8">
-      <h2 class="text-xl font-bold text-brand-700 mb-4">چرا از آکای تراول رزرو کنید؟</h2>
-      <ul class="space-y-2">
-        {content.whyBook.map((w) => (
-          <li class="flex items-start gap-2 text-sm text-gray-700">
-            <span class="text-brand-600 mt-1">✓</span>
-            <span>{w}</span>
-          </li>
-        ))}
-      </ul>
+    <!-- Why Akay -->
+    <section class="why-section">
+      <div class="why-inner">
+        <div class="section-label">WHY AKAY TRAVEL</div>
+        <h2>چرا رزرو هتل با آکای تراول؟</h2>
+        <p class="why-intro">
+          برای انتخاب محل اقامت مناسب، می‌توانید پیش از تصمیم‌گیری
+          از راهنمایی و پشتیبانی کارشناسان آکای تراول استفاده کنید.
+        </p>
+
+        <div class="why-grid">
+          {content.whyBook.map((w, i) => (
+            <div class="why-item">
+              <span class="why-check">✓</span>
+              <span>{w}</span>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
 
+    <!-- External links -->
     {hotel.externalLinks && hotel.externalLinks.length > 0 && (
-      <section class="bg-sand-50 rounded-xl p-4 mb-8 text-sm">
-        <h2 class="font-bold mb-2">پیوندهای مرتبط</h2>
-        {hotel.externalLinks.map((l) => (
-          <p class="mb-1"><a href={l.url} target="_blank" rel="noopener" class="text-brand-600 hover:underline">{l.anchor}</a></p>
-        ))}
+      <section class="content-section external-section">
+        <div class="section-label">USEFUL LINKS</div>
+        <h2>پیوندهای مرتبط</h2>
+        <div class="external-links">
+          {hotel.externalLinks.map((l) => (
+            <a href={l.url} target="_blank" rel="noopener noreferrer">
+              <span>{l.anchor}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
       </section>
     )}
 
-    <section class="mb-8">
-      <h2 class="text-xl font-bold text-brand-700 mb-4">سرویس‌های تکمیلی و رزرو</h2>
-      <ReservationButtons pageName={hotel.nameFa} />
-    </section>
-
-    <section class="bg-sand-50 rounded-xl p-5 mb-8">
-      <h2 class="text-lg font-bold text-brand-700 mb-3">سؤالات متداول</h2>
-      <div class="space-y-4">
-        {content.faq.map((f) => (
-          <div>
-            <h3 class="font-semibold text-gray-900 mb-1">{f.q}</h3>
-            <p class="text-sm text-gray-600 leading-7">{f.a}</p>
+    <!-- Reservation -->
+    <section id="reservation" class="reservation-section">
+      <div class="reservation-inner">
+        <div class="reservation-copy">
+          <span class="section-label">HOTEL RESERVATION</span>
+          <h2>برای اقامت در {hotel.nameFa} برنامه‌ریزی می‌کنید؟</h2>
+          <p>
+            برای بررسی شرایط اقامت، ظرفیت و نرخ روز،
+            درخواست خود را از طریق راه‌های ارتباطی آکای تراول ارسال کنید.
+            کارشناسان ما برای راهنمایی با شما در ارتباط خواهند بود.
+          </p>
+          <div class="reservation-phone">
+            <span>تماس با دفتر آکای تراول</span>
+            <a href={`tel:${BUSINESS.phoneIntl}`}>{BUSINESS.phoneDisplay}</a>
           </div>
+        </div>
+
+        <div class="reservation-actions">
+          <ReservationButtons pageName={`درخواست رزرو ${hotel.nameFa}`} />
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="content-section faq-section">
+      <div class="section-label">FREQUENTLY ASKED QUESTIONS</div>
+      <h2>سؤالات متداول درباره {hotel.nameFa}</h2>
+
+      <div class="faq-list">
+        {content.faq.map((f) => (
+          <details class="faq-item">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
         ))}
       </div>
     </section>
 
-    <section class="mb-8">
-      <h2 class="text-lg font-bold text-brand-700 mb-4">مقالات مرتبط</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        {related.map((b) => (
-          <a href={`/blog/${b.slug}`} class="bg-white rounded-xl p-4 border border-sand-200 hover:border-brand-300 transition-colors">
-            <h3 class="font-semibold text-sm text-gray-900 leading-6">{b.title}</h3>
-          </a>
-        ))}
-      </div>
-    </section>
+    <!-- Related articles -->
+    {related.length > 0 && (
+      <section class="content-section related-section">
+        <div class="section-label">TRAVEL KNOWLEDGE</div>
+        <h2>مطالب مرتبط با اقامت و سفر</h2>
 
-    <nav class="text-sm text-gray-500">
-      <a href="/hotels" class="text-brand-600 hover:underline">← لیست هتل‌ها</a> | <a href="/" class="text-brand-600 hover:underline">خانه</a> | <a href="/tours/urmia-van-combined-tour" class="text-brand-600 hover:underline">تور ارومیه به وان</a>
+        <div class="related-grid">
+          {related.map((b, i) => (
+            <a href={`/blog/${b.slug}`} class="related-card">
+              <div class="related-art">
+                <TravelIllustration
+                  variant="blog"
+                  title={b.title}
+                  subtitle="راهنمای سفر"
+                  index={i}
+                />
+              </div>
+              <div class="related-content">
+                <h3>{b.title}</h3>
+                <span>مطالعه مقاله ←</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Navigation -->
+    <nav class="bottom-navigation" aria-label="پیوندهای مرتبط">
+      <a href="/hotels">← بازگشت به فهرست هتل‌ها</a>
+      <a href="/">صفحه اصلی</a>
+      <a href="/tours/urmia-van-combined-tour">تور ارومیه به وان</a>
     </nav>
+
   </article>
 </BaseLayout>
+
+<style>
+  .hotel-page {
+    color: #243b3a;
+    background: #fff;
+  }
+
+  .hotel-hero {
+    background: linear-gradient(120deg, #073b3b, #0f766e 60%, #164e63);
+    color: white;
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    max-width: 1180px;
+    margin: auto;
+    padding: 45px 24px 55px;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 35px;
+  }
+
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    color: #c6ded9;
+    font-size: 11px;
+    margin-bottom: 35px;
+  }
+
+  .breadcrumbs a {
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .eyebrow, .section-label {
+    display: block;
+    color: #bd9850;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin-bottom: 13px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(28px, 4vw, 43px);
+    line-height: 1.65;
+    font-weight: 900;
+    margin: 0 0 10px;
+  }
+
+  .hero-stars {
+    color: #e9c66f;
+    letter-spacing: 4px;
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  .hero-description {
+    color: #d8e9e5;
+    font-size: 14px;
+    line-height: 2.2;
+    max-width: 590px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+  }
+
+  .primary-button, .outline-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    border-radius: 12px;
+    padding: 10px 19px;
+    font-size: 13px;
+    font-weight: 900;
+    text-decoration: none;
+    transition: .2s ease;
+  }
+
+  .primary-button {
+    color: #173b3a;
+    background: #d6b46a;
+  }
+
+  .primary-button:hover {
+    background: #f0d99f;
+    transform: translateY(-2px);
+  }
+
+  .outline-button {
+    color: white;
+    border: 1px solid #c5ded9;
+  }
+
+  .outline-button:hover { background: #ffffff18; }
+
+  .hero-contact {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    color: #d6e8e4;
+    font-size: 12px;
+  }
+
+  .hero-contact a {
+    color: white;
+    font-weight: 900;
+    text-decoration: none;
+    direction: ltr;
+  }
+
+  .hero-art {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-art :global(svg) {
+    width: 100%;
+    max-height: 340px;
+    display: block;
+  }
+
+  .content-section {
+    max-width: 1000px;
+    margin: auto;
+    padding: 55px 24px;
+  }
+
+  .content-section h2, .why-inner h2, .reservation-copy h2 {
+    color: #123f3c;
+    font-size: clamp(22px, 3vw, 29px);
+    font-weight: 900;
+    line-height: 1.8;
+    margin: 0 0 18px;
+  }
+
+  .introduction p, .detail-copy p {
+    color: #526663;
+    font-size: 14px;
+    line-height: 2.4;
+  }
+
+  .detail-section {
+    display: grid;
+    grid-template-columns: 1fr .8fr;
+    align-items: center;
+    gap: 35px;
+    padding: 35px 0;
+    border-bottom: 1px solid #edf1ef;
+  }
+
+  .detail-section:nth-child(even) {
+    grid-template-columns: .8fr 1fr;
+  }
+
+  .detail-section:nth-child(even) .detail-copy { order: 2; }
+  .detail-section:nth-child(even) .detail-art { order: 1; }
+
+  .detail-number {
+    display: inline-flex;
+    color: #0f766e;
+    font-size: 12px;
+    font-weight: 900;
+    margin-bottom: 10px;
+  }
+
+  .detail-copy h2 {
+    font-size: 21px;
+    margin-bottom: 10px;
+  }
+
+  .detail-art {
+    min-height: 210px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #edf5f2;
+  }
+
+  .detail-art :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 210px;
+  }
+
+  .why-section {
+    background: #f0f7f5;
+    padding: 55px 24px;
+  }
+
+  .why-inner { max-width: 1000px; margin: auto; }
+  .why-intro {
+    max-width: 750px;
+    color: #647873;
+    font-size: 14px;
+    line-height: 2.2;
+    margin-bottom: 25px;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .why-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #dceae5;
+    border-radius: 13px;
+    background: white;
+    color: #425b56;
+    font-size: 13px;
+    line-height: 2;
+  }
+
+  .why-check {
+    color: #0f766e;
+    font-weight: 900;
+    font-size: 18px;
+  }
+
+  .external-section { padding-top: 45px; padding-bottom: 35px; }
+  .external-links { display: grid; gap: 10px; }
+
+  .external-links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 16px;
+    border: 1px solid #e4ece8;
+    border-radius: 11px;
+    color: #0f766e;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .external-links a:hover {
+    border-color: #0f766e;
+    background: #f5faf8;
+  }
+
+  .reservation-section {
+    background: linear-gradient(120deg, #073b3b, #164e63);
+    padding: 55px 24px;
+    color: white;
+  }
+
+  .reservation-inner {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+  }
+
+  .reservation-copy h2 { color: white; }
+  .reservation-copy p {
+    color: #d6e8e4;
+    font-size: 14px;
+    line-height: 2.2;
+  }
+
+  .reservation-phone {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-top: 20px;
+    font-size: 13px;
+    color: #d6e8e4;
+  }
+
+  .reservation-phone a {
+    color: #e9c66f;
+    font-weight: 900;
+    text-decoration: none;
+    direction: ltr;
+  }
+
+  .reservation-actions {
+    padding: 22px;
+    border-radius: 18px;
+    background: white;
+    color: #243b3a;
+  }
+
+  .reservation-actions :global(.reservation-block) { width: 100%; }
+
+  .faq-section { padding-top: 65px; padding-bottom: 50px; }
+
+  .faq-list { display: grid; gap: 12px; }
+
+  .faq-item {
+    padding: 17px 20px;
+    border: 1px solid #e4ece8;
+    border-radius: 13px;
+    background: white;
+  }
+
+  .faq-item summary {
+    color: #173f3b;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 2;
+    cursor: pointer;
+  }
+
+  .faq-item p {
+    color: #647873;
+    font-size: 13px;
+    line-height: 2.2;
+    margin: 12px 0 0;
+  }
+
+  .related-section { padding-top: 25px; }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .related-card {
+    overflow: hidden;
+    border: 1px solid #e5ece9;
+    border-radius: 15px;
+    text-decoration: none;
+    transition: .2s ease;
+  }
+
+  .related-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #123f3c12;
+  }
+
+  .related-art {
+    height: 140px;
+    background: #edf5f2;
+    overflow: hidden;
+  }
+
+  .related-art :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .related-content { padding: 15px; }
+  .related-content h3 {
+    color: #173f3b;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.9;
+    margin: 0 0 12px;
+  }
+
+  .related-content span {
+    color: #0f766e;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .bottom-navigation {
+    max-width: 1000px;
+    margin: auto;
+    padding: 25px 24px 45px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-top: 1px solid #edf1ef;
+  }
+
+  .bottom-navigation a {
+    color: #0f766e;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .bottom-navigation a:hover { text-decoration: underline; }
+
+  @media (max-width: 800px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-art { min-height: 220px; }
+    .hero-art :global(svg) { max-height: 260px; }
+    .reservation-inner { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-inner { padding: 28px 18px 40px; }
+    .breadcrumbs { margin-bottom: 25px; }
+    .hero-copy h1 { font-size: 28px; }
+    .hero-actions { flex-direction: column; }
+    .hero-actions a { width: 100%; }
+    .content-section { padding: 40px 18px; }
+    .detail-section, .detail-section:nth-child(even) {
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+    .detail-section:nth-child(even) .detail-copy,
+    .detail-section:nth-child(even) .detail-art {
+      order: initial;
+    }
+    .why-grid { grid-template-columns: 1fr; }
+    .related-grid { grid-template-columns: 1fr; }
+    .related-art { height: 180px; }
+    .reservation-section { padding: 40px 18px; }
+    .reservation-actions { padding: 15px; }
+    .bottom-navigation { padding-inline: 18px; gap: 14px; }
+  }
+</style>
