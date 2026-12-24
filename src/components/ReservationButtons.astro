@@ -1,3 +1,4 @@
+
 ---
 import { BUSINESS, SUPPLEMENT_SERVICES } from '../data/site';
 
@@ -7,77 +8,270 @@ export interface Props {
 }
 
 const { pageName, showSupplements = true } = Astro.props;
-const waBase = `https://wa.me/${BUSINESS.mobileIntl.replace('+','')}`;
+
+const whatsappNumber = BUSINESS.mobileIntl.replace(/\D/g, '');
+const whatsappUrl = `https://wa.me/${whatsappNumber}`;
+const siteUrl = 'https://urmiahotelbooking.ir';
 ---
-<div class="reservation-block">
-  {showSupplements && (
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-4 text-sm">
-      {SUPPLEMENT_SERVICES.map((s) => (
-        <label class="flex items-center gap-2 bg-sand-50 border border-sand-200 rounded-lg px-3 py-2 cursor-pointer hover:bg-sand-100 transition-colors">
-          <input type="checkbox" class="svc-checkbox accent-brand-600" data-text={s.text} />
-          <span>{s.label}</span>
-        </label>
-      ))}
+
+<section
+  class="reservation-block rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm"
+  data-page={pageName}
+  data-site-url={siteUrl}
+  data-whatsapp={whatsappUrl}
+>
+  <div class="mb-5">
+    <span class="text-xs font-bold text-teal-700">درخواست رزرو</span>
+    <h3 class="mt-2 text-lg sm:text-xl font-black text-slate-900">
+      برای رزرو و دریافت اطلاعات با ما در ارتباط باشید
+    </h3>
+    <p class="mt-2 text-sm leading-7 text-slate-500">
+      درخواست خود را از طریق واتساپ ارسال کنید تا کارشناسان آکای تراول
+      قیمت و شرایط اقامت یا خدمات موردنظر را به شما اعلام کنند.
+    </p>
+  </div>
+
+  {showSupplements && SUPPLEMENT_SERVICES.length > 0 && (
+    <div class="mb-5">
+      <p class="text-sm font-bold text-slate-700 mb-3">
+        خدمات تکمیلی موردنیاز (اختیاری)
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+        {SUPPLEMENT_SERVICES.map((service) => (
+          <label class="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-sm text-slate-700 cursor-pointer hover:border-teal-300 hover:bg-teal-50 transition">
+            <input
+              type="checkbox"
+              class="svc-checkbox accent-teal-700 w-4 h-4"
+              data-text={service.text}
+            />
+            <span>{service.label}</span>
+          </label>
+        ))}
+      </div>
     </div>
   )}
 
-  <div class="flex flex-wrap gap-2">
-    <button id="wa-btn" class="rb-btn bg-green-500 hover:bg-green-600 text-white" data-wa={waBase} data-page={pageName}>
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.042zm5.323-10.541c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-      رزرو با واتساپ
+  <div class="flex flex-col sm:flex-row flex-wrap gap-2">
+    <!-- Main WhatsApp action -->
+    <button
+      type="button"
+      class="rb-btn rb-whatsapp"
+      data-action="whatsapp"
+    >
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2C6.53 2 2.05 6.48 2.05 11.99c0 1.76.46 3.47 1.33 4.98L2 22l5.16-1.35a9.95 9.95 0 0 0 4.88 1.28h.01c5.51 0 9.99-4.48 9.99-9.99 0-2.67-1.04-5.18-2.93-7.06A9.93 9.93 0 0 0 12.04 2Zm0 18.22h-.01a8.25 8.25 0 0 1-4.2-1.15l-.3-.18-3.06.8.82-2.98-.2-.31a8.25 8.25 0 0 1-1.27-4.41c0-4.56 3.71-8.27 8.28-8.27 2.21 0 4.29.86 5.85 2.42a8.22 8.22 0 0 1 2.42 5.85c0 4.56-3.72 8.27-8.28 8.27Z"/>
+      </svg>
+      ارسال درخواست در واتساپ
     </button>
-    <a href={BUSINESS.baleUrl} target="_blank" rel="noopener" class="rb-btn bg-emerald-600 hover:bg-emerald-700 text-white">بله</a>
-    <a href={BUSINESS.eitaaUrl} target="_blank" rel="noopener" class="rb-btn bg-rose-600 hover:bg-rose-700 text-white">ایتا</a>
-    <a href={BUSINESS.rubikaUrl} target="_blank" rel="noopener" class="rb-btn bg-orange-500 hover:bg-orange-600 text-white">روبیکا</a>
-    <button id="copy-btn" class="rb-btn bg-sand-600 hover:bg-sand-700 text-white">کپی متن</button>
-    <a href={`tel:${BUSINESS.mobileIntl}`} class="rb-btn bg-brand-600 hover:bg-brand-700 text-white">تماس: {BUSINESS.mobileDisplay}</a>
+
+    {BUSINESS.baleUrl && (
+      <a
+        href={BUSINESS.baleUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rb-btn rb-secondary bg-emerald-600 hover:bg-emerald-700"
+      >
+        بله
+      </a>
+    )}
+
+    {BUSINESS.eitaaUrl && (
+      <a
+        href={BUSINESS.eitaaUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rb-btn rb-secondary bg-rose-600 hover:bg-rose-700"
+      >
+        ایتا
+      </a>
+    )}
+
+    {BUSINESS.rubikaUrl && (
+      <a
+        href={BUSINESS.rubikaUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rb-btn rb-secondary bg-orange-500 hover:bg-orange-600"
+      >
+        روبیکا
+      </a>
+    )}
+
+    <a
+      href={`tel:${BUSINESS.mobileIntl}`}
+      class="rb-btn rb-call"
+    >
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      تماس: {BUSINESS.mobileDisplay}
+    </a>
+
+    <button
+      type="button"
+      class="rb-btn rb-copy"
+      data-action="copy"
+    >
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="8" y="8" width="13" height="13" rx="2"/>
+        <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
+      </svg>
+      کپی متن درخواست
+    </button>
   </div>
-</div>
+
+  <p class="mt-4 text-xs leading-6 text-slate-500">
+    ارسال درخواست از طریق واتساپ به‌معنای ثبت قطعی رزرو نیست.
+    رزرو پس از بررسی ظرفیت، اعلام شرایط و تأیید نهایی انجام می‌شود.
+  </p>
+
+  <p
+    class="reservation-feedback mt-3 text-sm font-semibold"
+    role="status"
+    aria-live="polite"
+    hidden
+  ></p>
+</section>
 
 <style>
+  .reservation-block {
+    font-family: inherit;
+  }
+
   .rb-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.55rem 1rem;
-    border-radius: 0.6rem;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    color: white;
     font-size: 0.875rem;
-    font-weight: 600;
-    transition: background 0.15s ease, transform 0.1s ease;
+    font-weight: 700;
+    text-decoration: none;
+    border: 0;
     cursor: pointer;
+    transition: transform .18s ease, filter .18s ease;
   }
-  .rb-btn:active { transform: scale(0.97); }
+
+  .rb-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+  }
+
+  .rb-btn:active {
+    transform: scale(.98);
+  }
+
+  .rb-btn:focus-visible {
+    outline: 3px solid #99f6e4;
+    outline-offset: 3px;
+  }
+
+  .rb-whatsapp {
+    background: #16a34a;
+  }
+
+  .rb-secondary {
+    min-width: 65px;
+  }
+
+  .rb-call {
+    background: #0f766e;
+  }
+
+  .rb-copy {
+    background: #475569;
+  }
+
+  @media (max-width: 640px) {
+    .rb-btn {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rb-btn {
+      transition: none;
+    }
+  }
 </style>
 
-<script is:inline define:vars={{ pageName }}>
-  function buildMessage() {
-    const checked = Array.from(document.querySelectorAll('.svc-checkbox:checked')).map((c) => c.getAttribute('data-text'));
-    let msg = `سلام، از سایت hotelurmia.ir درخواست «${pageName}» دارم.\n`;
-    if (checked.length) {
-      msg += `سرویس‌های تکمیلی درخواستی:\n` + checked.map((t) => `- ${t}`).join('\n') + `\n`;
+<script>
+  function buildReservationMessage(block: HTMLElement) {
+    const pageName = block.dataset.page || 'درخواست رزرو';
+    const siteUrl = block.dataset.siteUrl || 'https://urmiahotelbooking.ir';
+
+    const selectedServices = Array.from(
+      block.querySelectorAll<HTMLInputElement>('.svc-checkbox:checked')
+    ).map((checkbox) => {
+      return checkbox.dataset.text || '';
+    }).filter(Boolean);
+
+    let message =
+      `سلام، از سایت آکای تراول درخواست «${pageName}» دارم.\n\n` +
+      `لطفاً قیمت، ظرفیت و شرایط رزرو را اعلام کنید.\n`;
+
+    if (selectedServices.length > 0) {
+      message +=
+        `\nخدمات تکمیلی مورد درخواست:\n` +
+        selectedServices.map((service) => `- ${service}`).join('\n') +
+        '\n';
     }
-    msg += `لطفاً قیمت و شرایط را ارسال کنید.`;
-    return msg;
+
+    message += `\nآدرس سایت: ${siteUrl}`;
+
+    return message;
   }
-  const waBtn = document.getElementById('wa-btn');
-  if (waBtn) {
-    waBtn.addEventListener('click', () => {
-      const base = waBtn.getAttribute('data-wa');
-      const msg = encodeURIComponent(buildMessage());
-      window.open(`${base}?text=${msg}`, '_blank', 'noopener');
+
+  document.querySelectorAll<HTMLElement>('.reservation-block').forEach((block) => {
+    const whatsappButton = block.querySelector<HTMLButtonElement>(
+      '[data-action="whatsapp"]'
+    );
+
+    const copyButton = block.querySelector<HTMLButtonElement>(
+      '[data-action="copy"]'
+    );
+
+    const feedback = block.querySelector<HTMLElement>(
+      '.reservation-feedback'
+    );
+
+    const showFeedback = (message: string, success = true) => {
+      if (!feedback) return;
+
+      feedback.hidden = false;
+      feedback.textContent = message;
+      feedback.className =
+        `reservation-feedback mt-3 text-sm font-semibold ${
+          success ? 'text-emerald-700' : 'text-rose-600'
+        }`;
+    };
+
+    whatsappButton?.addEventListener('click', () => {
+      const base = block.dataset.whatsapp;
+      if (!base) {
+        showFeedback('لینک واتساپ تنظیم نشده است.', false);
+        return;
+      }
+
+      const message = buildReservationMessage(block);
+      const url = `${base}?text=${encodeURIComponent(message)}`;
+
+      window.open(url, '_blank', 'noopener,noreferrer');
     });
-  }
-  const copyBtn = document.getElementById('copy-btn');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
+
+    copyButton?.addEventListener('click', async () => {
+      const message = buildReservationMessage(block);
+
       try {
-        await navigator.clipboard.writeText(buildMessage());
-        copyBtn.textContent = 'کپی شد ✓';
-        setTimeout(() => (copyBtn.textContent = 'کپی متن'), 2000);
-      } catch (e) {
-        copyBtn.textContent = 'خطا در کپی';
-        setTimeout(() => (copyBtn.textContent = 'کپی متن'), 2000);
+        await navigator.clipboard.writeText(message);
+        showFeedback('متن درخواست با موفقیت کپی شد.');
+      } catch {
+        showFeedback('امکان کپی خودکار وجود ندارد. لطفاً متن را دستی انتخاب کنید.', false);
       }
     });
-  }
+  });
 </script>
