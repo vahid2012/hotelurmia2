@@ -1,42 +1,242 @@
+
 ---
 import { BUSINESS } from '../data/site';
+
+const whatsappNumber = BUSINESS.mobileIntl.replace(/\D/g, '');
+const whatsappUrl = `https://wa.me/${whatsappNumber}`;
 ---
-<div class="fixed left-3 bottom-3 z-40 flex flex-col gap-2" id="floating-contact">
-  <a href={`tel:${BUSINESS.phoneIntl}`} aria-label="تماس با دفتر" class="fc-btn bg-brand-600 text-white" title={`تماس: ${BUSINESS.phoneDisplay}`}>
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+
+<div
+  id="floating-contact"
+  class="fixed left-4 bottom-4 z-40 flex flex-col items-start gap-3"
+>
+  <!-- Social menu -->
+  <div
+    id="social-contact-menu"
+    class="flex flex-col gap-2 transition-all duration-200"
+    hidden
+  >
+    <a href={BUSINESS.instagramUrl} target="_blank" rel="noopener noreferrer"
+      aria-label="اینستاگرام آکای تراول" title="اینستاگرام"
+      class="fc-social bg-gradient-to-br from-fuchsia-500 to-amber-400">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="2" width="20" height="20" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>
+      </svg>
+    </a>
+
+    {BUSINESS.telegramUrl && (
+      <a href={BUSINESS.telegramUrl} target="_blank" rel="noopener noreferrer"
+        aria-label="تلگرام" title="تلگرام" class="fc-social bg-sky-500">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m22 2-7 20-4-9-9-4 20-7Z"/>
+          <path d="M22 2 11 13"/>
+        </svg>
+      </a>
+    )}
+
+    {BUSINESS.baleUrl && (
+      <a href={BUSINESS.baleUrl} target="_blank" rel="noopener noreferrer"
+        aria-label="پیام‌رسان بله" title="بله" class="fc-social bg-emerald-600">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M8 12h8M12 8v8"/>
+        </svg>
+      </a>
+    )}
+
+    {BUSINESS.eitaaUrl && (
+      <a href={BUSINESS.eitaaUrl} target="_blank" rel="noopener noreferrer"
+        aria-label="پیام‌رسان ایتا" title="ایتا" class="fc-social bg-rose-600">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </a>
+    )}
+
+    {BUSINESS.rubikaUrl && (
+      <a href={BUSINESS.rubikaUrl} target="_blank" rel="noopener noreferrer"
+        aria-label="روبیکا" title="روبیکا" class="fc-social bg-orange-500">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="3"/>
+          <path d="M9 9h6v6H9z"/>
+        </svg>
+      </a>
+    )}
+  </div>
+
+  <!-- Social toggle -->
+  <button
+    id="social-contact-toggle"
+    type="button"
+    aria-label="نمایش شبکه‌های اجتماعی"
+    aria-expanded="false"
+    aria-controls="social-contact-menu"
+    class="fc-social-toggle"
+    title="شبکه‌های اجتماعی"
+  >
+    <svg id="social-open-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="18" cy="5" r="3"/>
+      <circle cx="6" cy="12" r="3"/>
+      <circle cx="18" cy="19" r="3"/>
+      <path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/>
+    </svg>
+    <svg id="social-close-icon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="m6 6 12 12M18 6 6 18"/>
+    </svg>
+  </button>
+
+  <!-- Phone -->
+  <a
+    href={`tel:${BUSINESS.phoneIntl}`}
+    aria-label="تماس تلفنی با آکای تراول"
+    title={`تماس: ${BUSINESS.phoneDisplay}`}
+    class="fc-main bg-slate-800"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+    </svg>
+    <span>تماس</span>
   </a>
-  <a href={`https://wa.me/${BUSINESS.mobileIntl.replace('+','')}`} target="_blank" rel="noopener" aria-label="واتساپ" class="fc-btn bg-green-500 text-white" title="واتساپ">
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.042zm5.323-10.541c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-  </a>
-  <a href={BUSINESS.instagramUrl} target="_blank" rel="noopener" aria-label="اینستاگرام" class="fc-btn bg-gradient-to-br from-fuchsia-500 to-amber-400 text-white" title="اینستاگرام">
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-  </a>
-  <a href={BUSINESS.telegramUrl} target="_blank" rel="noopener" aria-label="تلگرام" class="fc-btn bg-sky-500 text-white" title="تلگرام">
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </a>
-  <a href={BUSINESS.baleUrl} target="_blank" rel="noopener" aria-label="بله" class="fc-btn bg-emerald-600 text-white" title="بله">
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>
-  </a>
-  <a href={BUSINESS.eitaaUrl} target="_blank" rel="noopener" aria-label="ایتا" class="fc-btn bg-rose-600 text-white" title="ایتا">
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-  </a>
-  <a href={BUSINESS.rubikaUrl} target="_blank" rel="noopener" aria-label="روبیکا" class="fc-btn bg-orange-500 text-white" title="روبیکا">
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9h6v6H9z"/></svg>
+
+  <!-- WhatsApp -->
+  <a
+    href={whatsappUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="رزرو و مشاوره از طریق واتساپ"
+    class="fc-main fc-whatsapp"
+    title="رزرو و مشاوره در واتساپ"
+  >
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.04 2C6.53 2 2.05 6.48 2.05 11.99c0 1.76.46 3.47 1.33 4.98L2 22l5.16-1.35a9.95 9.95 0 0 0 4.88 1.28h.01c5.51 0 9.99-4.48 9.99-9.99 0-2.67-1.04-5.18-2.93-7.06A9.93 9.93 0 0 0 12.04 2Zm0 18.22h-.01a8.25 8.25 0 0 1-4.2-1.15l-.3-.18-3.06.8.82-2.98-.2-.31a8.25 8.25 0 0 1-1.27-4.41c0-4.56 3.71-8.27 8.28-8.27 2.21 0 4.29.86 5.85 2.42a8.22 8.22 0 0 1 2.42 5.85c0 4.56-3.72 8.27-8.28 8.27Zm4.54-6.19c-.25-.12-1.48-.73-1.71-.81-.23-.08-.4-.12-.57.12-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.15-.25-.02-.38.11-.5.11-.11.25-.3.37-.45.12-.15.16-.25.25-.42.08-.17.04-.32-.02-.45-.06-.12-.57-1.37-.78-1.88-.2-.49-.41-.42-.57-.43h-.49c-.17 0-.45.06-.68.32-.23.25-.89.87-.89 2.12 0 1.25.91 2.46 1.04 2.63.12.17 1.79 2.73 4.34 3.83.61.26 1.08.42 1.45.53.61.19 1.16.16 1.6.1.49-.07 1.48-.61 1.69-1.2.21-.59.21-1.1.15-1.2-.06-.1-.23-.16-.49-.29Z"/>
+    </svg>
+    <span>واتساپ</span>
   </a>
 </div>
+
 <style>
-  .fc-btn {
+  #floating-contact {
+    font-family: inherit;
+  }
+
+  .fc-main,
+  .fc-social,
+  .fc-social-toggle {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 9999px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
-    transition: transform 0.15s ease, opacity 0.15s ease;
+    color: white;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.2);
+    transition: transform .2s ease, filter .2s ease;
   }
-  .fc-btn:hover { transform: translateY(-2px); opacity: 0.92; }
-  @media (max-width: 768px) {
-    .fc-btn { width: 2.5rem; height: 2.5rem; }
+
+  .fc-main {
+    min-width: 54px;
+    height: 48px;
+    padding: 0 14px;
+    gap: 9px;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .fc-main svg {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+  }
+
+  .fc-whatsapp {
+    background: #16a34a;
+  }
+
+  .fc-social,
+  .fc-social-toggle {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+  }
+
+  .fc-social svg,
+  .fc-social-toggle svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .fc-social-toggle {
+    background: #0f766e;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .fc-main:hover,
+  .fc-social:hover,
+  .fc-social-toggle:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+  }
+
+  #social-contact-menu[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 640px) {
+    .fc-main {
+      min-width: 48px;
+      height: 44px;
+      padding: 0 12px;
+      font-size: 12px;
+    }
+
+    .fc-social,
+    .fc-social-toggle {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fc-main,
+    .fc-social,
+    .fc-social-toggle {
+      transition: none;
+    }
   }
 </style>
+
+<script>
+  const socialToggle = document.getElementById('social-contact-toggle');
+  const socialMenu = document.getElementById('social-contact-menu');
+  const socialOpenIcon = document.getElementById('social-open-icon');
+  const socialCloseIcon = document.getElementById('social-close-icon');
+
+  if (socialToggle && socialMenu && socialOpenIcon && socialCloseIcon) {
+    const closeSocialMenu = () => {
+      socialMenu.hidden = true;
+      socialToggle.setAttribute('aria-expanded', 'false');
+      socialToggle.setAttribute('aria-label', 'نمایش شبکه‌های اجتماعی');
+      socialOpenIcon.classList.remove('hidden');
+      socialCloseIcon.classList.add('hidden');
+    };
+
+    socialToggle.addEventListener('click', () => {
+      const isOpen = socialToggle.getAttribute('aria-expanded') === 'true';
+
+      socialMenu.hidden = isOpen;
+      socialToggle.setAttribute('aria-expanded', String(!isOpen));
+      socialToggle.setAttribute(
+        'aria-label',
+        isOpen ? 'نمایش شبکه‌های اجتماعی' : 'بستن شبکه‌های اجتماعی'
+      );
+
+      socialOpenIcon.classList.toggle('hidden', !isOpen);
+      socialCloseIcon.classList.toggle('hidden', isOpen);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeSocialMenu();
+    });
+  }
+</script>
