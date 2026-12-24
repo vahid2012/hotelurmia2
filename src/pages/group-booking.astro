@@ -1,0 +1,709 @@
+
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TravelIllustration from '../components/TravelIllustration.astro';
+import ReservationButtons from '../components/ReservationButtons.astro';
+import { BUSINESS } from '../data/site';
+
+const title = 'رزرو سازمانی و گروهی هتل در ارومیه | آکای تراول';
+const description =
+  'رزرو گروهی و سازمانی هتل در ارومیه برای شرکت‌ها، سازمان‌ها، هیئت‌های تجاری، تورها و گروه‌های گردشگری با هماهنگی آکای تراول.';
+
+const whatsapp = BUSINESS.mobileIntl.replace(/\D/g, '');
+---
+
+<BaseLayout title={title} description={description} path="/group-booking">
+
+  <section class="group-hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">AKAY TRAVEL · GROUP & CORPORATE STAYS</span>
+        <h1>رزرو سازمانی و گروهی هتل در ارومیه</h1>
+        <p>
+          برای اقامت کارکنان، مهمانان سازمانی، هیئت‌های تجاری،
+          گروه‌های گردشگری و سفرهای کاری، هماهنگی اقامت را
+          به آکای تراول بسپارید.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#group-request" class="primary-link">ثبت درخواست گروهی</a>
+          <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent('سلام، برای رزرو سازمانی و گروهی هتل در ارومیه راهنمایی می‌خواهم.')}`}
+             target="_blank" rel="noopener noreferrer" class="secondary-link">
+            ارتباط با کارشناس
+          </a>
+        </div>
+
+        <div class="hero-trust">
+          <span>✓ هماهنگی اقامت گروهی</span>
+          <span>✓ بررسی ظرفیت هتل‌ها</span>
+          <span>✓ پیگیری درخواست سازمانی</span>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <TravelIllustration
+          variant="hero"
+          title="اقامت گروهی و سازمانی"
+          subtitle="هماهنگی اقامت با آکای تراول"
+          index={2}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="intro-section">
+    <div class="container intro-content">
+      <span class="section-kicker">CORPORATE HOTEL BOOKING</span>
+      <h2>راهکار اقامت برای گروه‌ها و مجموعه‌ها</h2>
+      <p>
+        برنامه‌ریزی اقامت برای چندین نفر، نیازمند بررسی ظرفیت،
+        زمان ورود و خروج، تعداد اتاق‌ها و موقعیت هتل است.
+        آکای تراول درخواست شما را بررسی می‌کند تا گزینه‌های
+        مناسب اقامت در ارومیه معرفی شوند.
+      </p>
+    </div>
+  </section>
+
+  <section class="audience-section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-kicker">WHO WE SERVE</span>
+        <h2>خدمات ویژه چه مجموعه‌هایی است؟</h2>
+        <p>برای انواع سفرهای گروهی و اقامت‌های سازمانی درخواست خود را ارسال کنید.</p>
+      </div>
+
+      <div class="audience-grid">
+        <article class="audience-card">
+          <span class="audience-icon">🏢</span>
+          <h3>شرکت‌ها و سازمان‌ها</h3>
+          <p>اقامت کارکنان، مدیران، کارشناسان و مهمانان سازمانی.</p>
+        </article>
+
+        <article class="audience-card">
+          <span class="audience-icon">🤝</span>
+          <h3>هیئت‌های تجاری</h3>
+          <p>هماهنگی اقامت هیئت‌های بازرگانی، صنعتی و تجاری.</p>
+        </article>
+
+        <article class="audience-card">
+          <span class="audience-icon">🚌</span>
+          <h3>گروه‌های گردشگری</h3>
+          <p>بررسی گزینه‌های اقامت برای تورها و گروه‌های مسافرتی.</p>
+        </article>
+
+        <article class="audience-card">
+          <span class="audience-icon">🏥</span>
+          <h3>گروه‌های درمانی</h3>
+          <p>هماهنگی اقامت همراهان بیماران و گروه‌های سفر درمانی.</p>
+        </article>
+
+        <article class="audience-card">
+          <span class="audience-icon">🎓</span>
+          <h3>مراکز آموزشی</h3>
+          <p>اقامت گروه‌های دانشجویی، آموزشی و شرکت‌کنندگان رویدادها.</p>
+        </article>
+
+        <article class="audience-card">
+          <span class="audience-icon">⚽</span>
+          <h3>تیم‌ها و گروه‌های ورزشی</h3>
+          <p>بررسی اقامت تیم‌ها، مربیان و همراهان در سفرهای ورزشی.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits-section">
+    <div class="container benefits-inner">
+      <div class="benefits-art">
+        <TravelIllustration
+          variant="service"
+          title="مدیریت درخواست اقامت"
+          subtitle="از درخواست تا هماهنگی رزرو"
+          index={1}
+        />
+      </div>
+
+      <div class="benefits-copy">
+        <span class="section-kicker">AKAY TRAVEL SERVICES</span>
+        <h2>در درخواست‌های گروهی چه مواردی بررسی می‌شود؟</h2>
+        <ul>
+          <li>تعداد مسافران و تعداد اتاق‌های موردنیاز</li>
+          <li>تاریخ ورود و خروج و مدت اقامت</li>
+          <li>سطح هتل و امکانات مورد انتظار</li>
+          <li>موقعیت هتل و دسترسی به محل فعالیت گروه</li>
+          <li>امکان هماهنگی اقامت چند نفر در یک مجموعه</li>
+          <li>نیازهای ویژه مجموعه یا مسئول گروه</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="group-request" class="request-section">
+    <div class="container request-layout">
+      <div class="request-info">
+        <span class="section-kicker">GROUP BOOKING REQUEST</span>
+        <h2>درخواست رزرو سازمانی یا گروهی</h2>
+        <p>
+          اطلاعات اولیه را وارد کنید تا درخواست شما در قالب پیام
+          برای کارشناسان آکای تراول ارسال شود. پس از بررسی،
+          برای هماهنگی و اعلام گزینه‌های قابل بررسی با شما ارتباط می‌گیریم.
+        </p>
+        <div class="request-note">
+          <strong>توجه:</strong>
+          ارسال فرم به معنای تأیید ظرفیت یا قطعی شدن رزرو نیست.
+          نهایی شدن رزرو پس از بررسی شرایط و تأیید طرفین انجام می‌شود.
+        </div>
+        <div class="contact-details">
+          <p>تلفن دفتر: <a href={`tel:${BUSINESS.phoneIntl}`}>{BUSINESS.phoneDisplay}</a></p>
+          <p>واتساپ: <a href={`https://wa.me/${whatsapp}`}>۰۹۱۴۳۴۰۳۴۳۱</a></p>
+          <p>آدرس: {BUSINESS.address}</p>
+        </div>
+      </div>
+
+      <form class="group-form" id="group-booking-form" data-whatsapp={whatsapp}>
+        <div class="form-heading">
+          <h3>مشخصات درخواست</h3>
+          <p>موارد ستاره‌دار الزامی هستند.</p>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            نام شرکت، سازمان یا گروه *
+            <input name="organization" required maxlength="100" placeholder="نام مجموعه یا گروه" />
+          </label>
+
+          <label>
+            نام مسئول هماهنگی *
+            <input name="contact" required maxlength="80" placeholder="نام و نام خانوادگی" />
+          </label>
+
+          <label>
+            شماره تماس *
+            <input name="phone" required type="tel" maxlength="20" placeholder="شماره همراه" />
+          </label>
+
+          <label>
+            نوع درخواست *
+            <select name="groupType" required>
+              <option value="">انتخاب کنید</option>
+              <option>رزرو شرکتی و سازمانی</option>
+              <option>هیئت تجاری و صنعتی</option>
+              <option>گروه گردشگری</option>
+              <option>گروه درمانی</option>
+              <option>گروه آموزشی</option>
+              <option>تیم ورزشی</option>
+              <option>سایر گروه‌ها</option>
+            </select>
+          </label>
+
+          <label>
+            تعداد مسافران *
+            <input name="guests" type="number" min="1" max="1000" required placeholder="مثلاً ۲۵ نفر" />
+          </label>
+
+          <label>
+            تعداد اتاق موردنیاز
+            <input name="rooms" type="number" min="1" max="500" placeholder="مثلاً ۱۰ اتاق" />
+          </label>
+
+          <label>
+            تاریخ ورود
+            <input name="arrival" type="date" required />
+          </label>
+
+          <label>
+            تاریخ خروج
+            <input name="departure" type="date" required />
+          </label>
+
+          <label class="full-width">
+            سطح یا نوع هتل موردنظر
+            <select name="hotelLevel">
+              <option value="محدودیتی ندارم">محدودیتی ندارم</option>
+              <option>هتل پنج ستاره</option>
+              <option>هتل چهار ستاره</option>
+              <option>هتل سه ستاره</option>
+              <option>هتل اقتصادی</option>
+              <option>نیازمند پیشنهاد کارشناسی</option>
+            </select>
+          </label>
+
+          <label class="full-width">
+            توضیحات و نیازهای ویژه
+            <textarea name="details" rows="4" maxlength="1200" placeholder="توضیحات تکمیلی، بودجه تقریبی، نیازهای خاص گروه و ..."></textarea>
+          </label>
+        </div>
+
+        <button type="submit" class="submit-button">
+          ارسال درخواست از طریق واتساپ
+          <span aria-hidden="true">←</span>
+        </button>
+        <p class="form-disclaimer">با انتخاب این دکمه، پیام درخواست در واتساپ آماده ارسال می‌شود.</p>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="process-section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-kicker">HOW IT WORKS</span>
+        <h2>مراحل هماهنگی رزرو گروهی</h2>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-item">
+          <span>۱</span>
+          <h3>ارسال درخواست</h3>
+          <p>مشخصات گروه و شرایط اقامت را ارسال کنید.</p>
+        </div>
+        <div class="process-item">
+          <span>۲</span>
+          <h3>بررسی درخواست</h3>
+          <p>تاریخ، ظرفیت، تعداد اتاق و سطح هتل بررسی می‌شود.</p>
+        </div>
+        <div class="process-item">
+          <span>۳</span>
+          <h3>معرفی گزینه‌ها</h3>
+          <p>گزینه‌های قابل بررسی و شرایط اقامت به شما اعلام می‌شود.</p>
+        </div>
+        <div class="process-item">
+          <span>۴</span>
+          <h3>هماهنگی نهایی</h3>
+          <p>پس از توافق و تأیید ظرفیت، مراحل نهایی رزرو پیگیری می‌شود.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <div class="container faq-inner">
+      <span class="section-kicker">FAQ</span>
+      <h2>سؤالات متداول رزرو گروهی</h2>
+
+      <details>
+        <summary>حداقل تعداد نفرات برای رزرو گروهی چقدر است؟</summary>
+        <p>درخواست خود را با هر تعداد مسافر ارسال کنید تا متناسب با شرایط گروه بررسی شود.</p>
+      </details>
+
+      <details>
+        <summary>آیا شرکت‌ها می‌توانند برای کارکنان خود رزرو انجام دهند؟</summary>
+        <p>بله، شرکت‌ها و سازمان‌ها می‌توانند درخواست اقامت کارکنان، مدیران و مهمانان خود را ارسال کنند.</p>
+      </details>
+
+      <details>
+        <summary>آیا امکان درخواست چند هتل یا چند سطح اقامتی وجود دارد؟</summary>
+        <p>بله، ترجیحات خود را در بخش توضیحات درج کنید تا در بررسی درخواست لحاظ شود.</p>
+      </details>
+
+      <details>
+        <summary>آیا ارسال درخواست به معنای قطعی شدن رزرو است؟</summary>
+        <p>خیر. ابتدا ظرفیت و شرایط بررسی می‌شود و رزرو پس از هماهنگی و تأیید نهایی قطعی خواهد شد.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="container final-cta-inner">
+      <div>
+        <h2>برای اقامت گروه خود برنامه‌ریزی می‌کنید؟</h2>
+        <p>درخواست خود را برای بررسی به آکای تراول ارسال کنید.</p>
+      </div>
+      <ReservationButtons pageName="رزرو سازمانی و گروهی هتل در ارومیه" />
+    </div>
+  </section>
+
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#group-booking-form');
+  const errorBox = document.querySelector<HTMLElement>('#form-error');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const data = new FormData(form);
+    const arrival = String(data.get('arrival') || '');
+    const departure = String(data.get('departure') || '');
+
+    if (departure <= arrival) {
+      if (errorBox) {
+        errorBox.textContent = 'تاریخ خروج باید بعد از تاریخ ورود باشد.';
+        errorBox.hidden = false;
+      }
+      return;
+    }
+
+    if (errorBox) errorBox.hidden = true;
+
+    const fields = [
+      ['نام شرکت یا گروه', 'organization'],
+      ['مسئول هماهنگی', 'contact'],
+      ['شماره تماس', 'phone'],
+      ['نوع درخواست', 'groupType'],
+      ['تعداد مسافران', 'guests'],
+      ['تعداد اتاق', 'rooms'],
+      ['تاریخ ورود', 'arrival'],
+      ['تاریخ خروج', 'departure'],
+      ['نوع هتل', 'hotelLevel'],
+      ['توضیحات', 'details']
+    ];
+
+    const lines = fields
+      .map(([label, key]) => {
+        const value = String(data.get(key) || '').trim();
+        return value ? `${label}: ${value}` : '';
+      })
+      .filter(Boolean);
+
+    const message = [
+      'سلام، درخواست رزرو سازمانی و گروهی هتل دارم.',
+      '',
+      ...lines,
+      '',
+      'درخواست از طریق سایت urmiahotelbooking.ir ارسال شده است.'
+    ].join('\n');
+
+    const phone = form.dataset.whatsapp;
+    if (!phone) return;
+
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
+</script>
+
+<style>
+  .group-hero {
+    color: white;
+    background: linear-gradient(120deg, #073b3b, #0f766e 58%, #164e63);
+    overflow: hidden;
+  }
+
+  .container, .hero-inner {
+    width: min(1160px, calc(100% - 40px));
+    margin-inline: auto;
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 45px;
+    padding-block: 65px;
+  }
+
+  .eyebrow, .section-kicker {
+    display: inline-block;
+    color: #bd9851;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+  }
+
+  .hero-copy h1 {
+    margin: 0 0 18px;
+    font-size: clamp(29px, 4vw, 46px);
+    line-height: 1.6;
+    font-weight: 900;
+  }
+
+  .hero-copy > p {
+    color: #e0f2f1;
+    font-size: 15px;
+    line-height: 2.3;
+    max-width: 620px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+  }
+
+  .primary-link, .secondary-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 47px;
+    padding: 10px 19px;
+    border-radius: 11px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .primary-link { background: #d6b46a; color: #173b3a; }
+  .secondary-link { border: 1px solid #c4ded8; color: white; }
+  .hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 17px;
+    margin-top: 25px;
+    color: #d8eae6;
+    font-size: 11px;
+  }
+
+  .hero-art { min-height: 300px; }
+  .hero-art :global(svg) { max-height: 350px; }
+
+  .intro-section { padding: 65px 0 45px; }
+  .intro-content { max-width: 850px; text-align: center; }
+  .intro-content h2, .section-heading h2, .benefits-copy h2,
+  .request-info h2, .faq-inner h2 {
+    color: #123f3c;
+    font-size: clamp(23px, 3vw, 31px);
+    line-height: 1.7;
+    font-weight: 900;
+    margin: 0 0 15px;
+  }
+
+  .intro-content p, .section-heading > p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 2.3;
+  }
+
+  .audience-section { padding: 55px 0 75px; background: #f7faf9; }
+  .section-heading { text-align: center; margin-bottom: 32px; }
+  .section-heading > p { margin: 0; }
+
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .audience-card {
+    padding: 27px 23px;
+    border: 1px solid #e4ece8;
+    border-radius: 17px;
+    background: white;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+
+  .audience-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px #123f3c10;
+  }
+
+  .audience-icon { font-size: 29px; }
+  .audience-card h3 {
+    color: #17433e;
+    font-size: 16px;
+    font-weight: 900;
+    margin: 15px 0 8px;
+  }
+
+  .audience-card p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 2.1;
+    margin: 0;
+  }
+
+  .benefits-section { padding: 75px 0; }
+  .benefits-inner {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    align-items: center;
+    gap: 55px;
+  }
+
+  .benefits-art { min-height: 290px; }
+  .benefits-copy ul { list-style: none; padding: 0; margin: 22px 0 0; }
+  .benefits-copy li {
+    position: relative;
+    padding: 9px 28px 9px 0;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .benefits-copy li::before {
+    content: "✓";
+    position: absolute;
+    right: 0;
+    color: #0f766e;
+    font-weight: 900;
+  }
+
+  .request-section { padding: 75px 0; background: #f0f7f5; }
+  .request-layout {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    align-items: start;
+    gap: 45px;
+  }
+
+  .request-info { position: sticky; top: 25px; }
+  .request-info > p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 2.3;
+  }
+
+  .request-note {
+    padding: 16px;
+    border-radius: 12px;
+    background: #fff8e8;
+    color: #735a27;
+    font-size: 12px;
+    line-height: 2.1;
+    margin-top: 20px;
+  }
+
+  .contact-details {
+    margin-top: 22px;
+    color: #475569;
+    font-size: 13px;
+    line-height: 2;
+  }
+
+  .contact-details a { color: #0f766e; font-weight: 800; text-decoration: none; }
+
+  .group-form {
+    padding: 30px;
+    border: 1px solid #e2ebe7;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 12px 35px #123f3c0b;
+  }
+
+  .form-heading { margin-bottom: 22px; }
+  .form-heading h3 { color: #123f3c; font-size: 20px; font-weight: 900; margin: 0 0 5px; }
+  .form-heading p { color: #94a3b8; font-size: 11px; margin: 0; }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+  }
+
+  .form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .form-grid input, .form-grid select, .form-grid textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #dce6e2;
+    border-radius: 10px;
+    padding: 12px;
+    background: #fbfdfc;
+    color: #173f3b;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+    direction: rtl;
+  }
+
+  .form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus {
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px #0f766e15;
+  }
+
+  .form-grid textarea { resize: vertical; }
+  .full-width { grid-column: 1 / -1; }
+
+  .submit-button {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 22px;
+    border: 0;
+    border-radius: 11px;
+    background: #0f766e;
+    color: white;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .submit-button:hover { background: #115e59; }
+  .form-disclaimer { color: #94a3b8; font-size: 11px; text-align: center; line-height: 1.9; }
+  .form-error { color: #b42318; font-size: 12px; }
+
+  .process-section { padding: 75px 0; }
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .process-item {
+    padding: 23px;
+    border: 1px solid #e5ece9;
+    border-radius: 15px;
+    background: white;
+  }
+
+  .process-item > span {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #e2f1ed;
+    color: #0f766e;
+    font-weight: 900;
+  }
+
+  .process-item h3 { color: #173f3b; font-size: 15px; font-weight: 900; margin: 15px 0 7px; }
+  .process-item p { color: #64748b; font-size: 12px; line-height: 2; margin: 0; }
+
+  .faq-section { padding: 65px 0 75px; background: #f7faf9; }
+  .faq-inner { max-width: 850px; }
+  .faq-inner h2 { margin-bottom: 25px; }
+
+  .faq-inner details {
+    padding: 17px 20px;
+    border: 1px solid #e4ece8;
+    border-radius: 12px;
+    background: white;
+    margin-bottom: 12px;
+  }
+
+  .faq-inner summary { color: #173f3b; font-size: 14px; font-weight: 800; cursor: pointer; line-height: 2; }
+  .faq-inner details p { color: #64748b; font-size: 13px; line-height: 2.2; margin: 12px 0 0; }
+
+  .final-cta { padding: 50px 0; background: #0b4542; color: white; }
+  .final-cta-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .final-cta h2 { font-size: 23px; font-weight: 900; margin: 0 0 8px; }
+  .final-cta p { color: #d3e7e2; font-size: 13px; margin: 0; }
+
+  @media (max-width: 850px) {
+    .hero-inner, .benefits-inner, .request-layout { grid-template-columns: 1fr; }
+    .hero-inner { padding-block: 45px; }
+    .hero-art { min-height: 220px; }
+    .audience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .request-info { position: static; }
+    .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 560px) {
+    .container, .hero-inner { width: min(100% - 32px, 1160px); }
+    .hero-inner { gap: 25px; padding-block: 38px; }
+    .hero-copy h1 { font-size: 29px; }
+    .hero-actions a { width: 100%; }
+    .hero-trust { gap: 10px; }
+    .audience-grid, .process-grid, .form-grid { grid-template-columns: 1fr; }
+    .group-form { padding: 21px 16px; }
+    .full-width { grid-column: auto; }
+    .final-cta-inner { align-items: stretch; flex-direction: column; }
+  }
+</style>
