@@ -1,3 +1,4 @@
+
 ---
 import { BUSINESS } from '../data/site';
 
@@ -9,17 +10,45 @@ export interface Props {
   schema?: object | object[];
 }
 
-const { title, description, path, image = '/images/og-default.webp', schema } = Astro.props;
-const canonical = `${BUSINESS.siteUrl}${path}`;
-const ogImage = `${BUSINESS.siteUrl}${image}`;
-const schemas = Array.isArray(schema) ? schema : schema ? [schema] : [];
+const {
+  title,
+  description,
+  path,
+  image = '/images/og-default.webp',
+  schema
+} = Astro.props;
+
+const siteUrl = BUSINESS.siteUrl.replace(/\/+$/, '');
+
+const normalizedPath = path.startsWith('/')
+  ? path
+  : `/${path}`;
+
+const canonical = `${siteUrl}${normalizedPath}`;
+
+const ogImage = image.startsWith('http')
+  ? image
+  : `${siteUrl}${image.startsWith('/') ? image : `/${image}`}`;
+
+const schemas = Array.isArray(schema)
+  ? schema
+  : schema
+    ? [schema]
+    : [];
 ---
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
 <title>{title}</title>
 <meta name="description" content={description} />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0f766e" />
+<meta name="author" content={BUSINESS.name} />
+<meta name="language" content="Persian" />
+
 <link rel="canonical" href={canonical} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="alternate" hreflang="fa-IR" href={canonical} />
+<link rel="alternate" hreflang="x-default" href={canonical} />
+
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="fa_IR" />
 <meta property="og:site_name" content={BUSINESS.name} />
@@ -27,8 +56,13 @@ const schemas = Array.isArray(schema) ? schema : schema ? [schema] : [];
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImage} />
+<meta property="og:image:alt" content={title} />
+
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
-{schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+
+{schemas.map((s) => (
+  <script type="application/ld+json" set:html={JSON.stringify(s)} />
+))}
