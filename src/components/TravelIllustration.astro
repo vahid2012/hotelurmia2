@@ -1,0 +1,162 @@
+
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  variant?: 'hero' | 'hotel' | 'blog' | 'tour' | 'service';
+  index?: number;
+}
+
+const {
+  title,
+  subtitle = 'راهنمای سفر و اقامت در ارومیه',
+  variant = 'hotel',
+  index = 0
+} = Astro.props;
+
+const palettes = [
+  { bg: '#10243A', accent: '#D6AD73', light: '#E8D7B9' },
+  { bg: '#183B48', accent: '#D5B477', light: '#C7E0D8' },
+  { bg: '#29344A', accent: '#C99A69', light: '#E6D5C1' },
+  { bg: '#244238', accent: '#D9B875', light: '#D4E4D5' },
+  { bg: '#3B3048', accent: '#D9B477', light: '#E4D9E8' },
+  { bg: '#253B59', accent: '#D9B477', light: '#D7E2F0' },
+];
+
+const palette = palettes[index % palettes.length];
+const heading = title.length > 32 ? title.slice(0, 32) + '…' : title;
+const phone = '09143403431';
+const domain = 'URMIAHOTELBOOKING.IR';
+---
+
+<div class="travel-art" role="img" aria-label={`${title}، آکای تراول، ارومیه`}>
+  <svg
+    viewBox="0 0 800 520"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-labelledby="art-title art-description"
+    preserveAspectRatio="xMidYMid slice"
+  >
+    <title id="art-title">{title} | آکای تراول</title>
+    <desc id="art-description">
+      تصویر گرافیکی اختصاصی {title} برای راهنمای سفر و اقامت در ارومیه،
+      وب‌سایت urmiahotelbooking.ir و شماره تماس 09143403431
+    </desc>
+
+    <defs>
+      <linearGradient id={`bg-${index}-${variant}`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color={palette.bg}/>
+        <stop offset="100%" stop-color="#091522"/>
+      </linearGradient>
+      <linearGradient id={`gold-${index}-${variant}`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color={palette.light}/>
+        <stop offset="100%" stop-color={palette.accent}/>
+      </linearGradient>
+      <pattern id={`grid-${index}-${variant}`} width="38" height="38" patternUnits="userSpaceOnUse">
+        <path d="M38 0H0V38" fill="none" stroke="#FFFFFF" stroke-opacity=".055"/>
+      </pattern>
+    </defs>
+
+    <rect width="800" height="520" fill={`url(#bg-${index}-${variant})`}/>
+    <rect width="800" height="520" fill={`url(#grid-${index}-${variant})`}/>
+
+    <circle cx="650" cy="145" r="180" fill={palette.accent} opacity=".07"/>
+    <circle cx="650" cy="145" r="125" fill="none" stroke={palette.accent} stroke-opacity=".25" stroke-width="1.5"/>
+    <circle cx="650" cy="145" r="95" fill="none" stroke={palette.accent} stroke-opacity=".18"/>
+
+    {#if variant === 'hotel'}
+      <g transform="translate(470 110)">
+        <rect x="0" y="90" width="230" height="210" rx="9" fill="#E9E4D8" opacity=".96"/>
+        <path d="M-12 90L115 25L242 90Z" fill={palette.accent}/>
+        <rect x="90" y="190" width="50" height="110" rx="3" fill={palette.bg}/>
+        {#each Array.from({ length: 3 }) as _, row}
+          {#each Array.from({ length: 4 }) as _, col}
+            <rect
+              x={22 + col * 51}
+              y={112 + row * 45}
+              width="25"
+              height="25"
+              rx="3"
+              fill={palette.bg}
+              opacity=".85"
+            />
+          {/each}
+        {/each}
+        <path d="M-25 300H255" stroke={palette.accent} stroke-width="5"/>
+      </g>
+    {:else if variant === 'tour'}
+      <g transform="translate(480 120)">
+        <path d="M0 230Q65 110 125 190T270 80" fill="none" stroke={palette.accent} stroke-width="8" stroke-linecap="round"/>
+        <path d="M0 260L60 170L115 220L190 110L270 180V300H0Z" fill="#8EAF9E" opacity=".75"/>
+        <path d="M0 285L85 205L150 250L225 170L290 220V320H0Z" fill="#557E76"/>
+        <circle cx="210" cy="45" r="27" fill={palette.light}/>
+        <path d="M210 8V-8M173 45H157M247 45H263" stroke={palette.light} stroke-width="4" stroke-linecap="round"/>
+      </g>
+    {:else if variant === 'service'}
+      <g transform="translate(485 115)">
+        <rect x="0" y="70" width="230" height="170" rx="20" fill="#F2E8D7"/>
+        <path d="M40 70V40Q40 15 65 15H165Q190 15 190 40V70" fill="none" stroke={palette.accent} stroke-width="13"/>
+        <circle cx="75" cy="155" r="24" fill={palette.bg}/>
+        <circle cx="155" cy="155" r="24" fill={palette.bg}/>
+        <path d="M90 240V275M140 240V275M35 275H195" stroke={palette.accent} stroke-width="8" stroke-linecap="round"/>
+      </g>
+    {:else}
+      <g transform="translate(490 115)">
+        <path d="M0 240L55 130L105 195L165 80L255 240Z" fill="#6B9387" opacity=".85"/>
+        <path d="M55 130L70 160L91 150L105 195L165 80L190 130L165 116L145 151L125 130L105 195Z" fill="#E5E0D4"/>
+        <path d="M0 245Q120 205 260 245V290H0Z" fill="#527C75"/>
+        <circle cx="215" cy="55" r="35" fill={palette.accent} opacity=".9"/>
+      </g>
+    {/if}
+
+    <path d="M0 360Q190 315 390 360T800 350V520H0Z" fill="#071522" opacity=".78"/>
+
+    <g transform="translate(48 55)">
+      <rect width="135" height="34" rx="17" fill={palette.accent}/>
+      <text x="67.5" y="22" text-anchor="middle" font-size="12" font-weight="bold" fill="#10243A" letter-spacing="2">
+        AKAY TRAVEL
+      </text>
+    </g>
+
+    <g transform="translate(48 190)">
+      <text x="0" y="0" fill={palette.light} font-size="14" font-weight="bold" letter-spacing="3">
+        URMIA · IRAN
+      </text>
+      <text x="0" y="65" fill="#FFFFFF" font-size="30" font-weight="bold">
+        {heading}
+      </text>
+      <text x="0" y="105" fill="#D5DCE4" font-size="17">
+        {subtitle}
+      </text>
+      <path d="M0 135H115" stroke={palette.accent} stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <g transform="translate(48 425)">
+      <text x="0" y="0" fill={palette.light} font-size="15" font-weight="bold">
+        {phone}
+      </text>
+      <text x="0" y="27" fill="#D5DCE4" font-size="11" letter-spacing="1">
+        {domain}
+      </text>
+    </g>
+
+    <g transform="translate(710 445)">
+      <circle r="25" fill={palette.accent}/>
+      <path d="M-11 11L0 -13L11 11M-7 2H7" stroke="#10243A" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .travel-art {
+    width: 100%;
+    aspect-ratio: 800 / 520;
+    overflow: hidden;
+    background: #10243A;
+  }
+
+  .travel-art svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>
