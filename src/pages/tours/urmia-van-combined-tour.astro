@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ReservationButtons from '../../components/ReservationButtons.astro';
+import { BUSINESS } from '../../data/site';
 
 const title = 'تور ترکیبی ارومیه به وان | سفر یک‌روزه به ترکیه';
 const description = 'تور ترکیبی ارومیه به وان برای سفر یک‌روزه به ترکیه؛ مسیر، جاذبه‌های وان و رزرو با آکای تراول.';
@@ -10,7 +11,7 @@ const tourSchema = {
   '@type': 'TouristTrip',
   name: 'تور ترکیبی ارومیه به وان',
   description,
-  url: 'https://hotelurmia.ir/tours/urmia-van-combined-tour',
+  url: `${BUSINESS.siteUrl}/tours/urmia-van-combined-tour`,
 };
 
 const faqSchema = {
