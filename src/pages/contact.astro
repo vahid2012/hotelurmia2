@@ -11,7 +11,7 @@ const agencySchema = {
   name: BUSINESS.name,
   telephone: BUSINESS.phoneIntl,
   address: { '@type': 'PostalAddress', addressLocality: 'ارومیه', streetAddress: BUSINESS.address },
-  url: 'https://hotelurmia.ir/contact',
+  url: `${BUSINESS.siteUrl}/contact`,
   sameAs: [BUSINESS.instagramUrl],
 };
 ---
