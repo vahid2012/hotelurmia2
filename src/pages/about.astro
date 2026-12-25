@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BUSINESS } from '../data/site';
+
+const title = 'درباره آکای تراول | راهنمای رزرو هتل و خدمات گردشگری ارومیه';
+const description = 'با آکای تراول آشنا شوید؛ مجموعه گردشگری فعال در ارومیه برای راهنمایی رزرو هتل، خدمات سفر، تور و حمل‌ونقل. اطلاعات تماس و نشانی دفتر.';
+
+const agencySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TravelAgency',
+  name: BUSINESS.name,
+  url: `${BUSINESS.siteUrl}/about`,
+  telephone: BUSINESS.phoneIntl,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: BUSINESS.address,
+    addressLocality: 'ارومیه',
+    addressRegion: 'آذربایجان غربی',
+    addressCountry: 'IR',
+  },
+  sameAs: [
+    BUSINESS.instagramUrl,
+    BUSINESS.telegramUrl,
+    BUSINESS.baleUrl,
+    BUSINESS.eitaaUrl,
+    BUSINESS.rubikaUrl,
+  ],
+  areaServed: {
+    '@type': 'City',
+    name: 'ارومیه',
+  },
+};
+---
+
+<BaseLayout title={title} description={description} path="/about" schema={agencySchema}>
+  <article class="max-w-5xl mx-auto px-4 py-12">
+    <header class="max-w-3xl mb-10">
+      <span class="inline-flex rounded-full bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-800 mb-4">درباره مجموعه</span>
+      <h1 class="text-3xl md:text-4xl font-bold text-brand-800 leading-relaxed mb-5">آکای تراول؛ راهنمای سفر و انتخاب اقامت در ارومیه</h1>
+      <p class="text-gray-600 leading-9">آکای تراول یک مجموعه گردشگری مستقر در ارومیه است که از طریق این وب‌سایت، اطلاعات و راه‌های ارتباطی لازم برای بررسی گزینه‌های اقامت و خدمات سفر در ارومیه را در اختیار مسافران قرار می‌دهد. هدف این صفحه معرفی روشن مجموعه، حوزه خدمات و راه‌های تماس با آن است.</p>
+    </header>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+      <div class="bg-white border border-sand-200 rounded-2xl p-6">
+        <h2 class="text-xl font-bold text-brand-700 mb-3">راهنمای انتخاب و رزرو هتل</h2>
+        <p class="text-gray-600 leading-8">در بخش هتل‌های ارومیه می‌توانید با گزینه‌های معرفی‌شده آشنا شوید. برای بررسی ظرفیت، نوع اتاق، شرایط اقامت و نرخ متناسب با تاریخ سفر، درخواست خود را مستقیماً با آکای تراول مطرح کنید؛ اطلاعات نهایی باید پیش از قطعی‌کردن رزرو تأیید شود.</p>
+        <a href="/hotels/" class="inline-block mt-4 font-semibold text-brand-700 hover:underline">مشاهده هتل‌های ارومیه ←</a>
+      </div>
+      <div class="bg-white border border-sand-200 rounded-2xl p-6">
+        <h2 class="text-xl font-bold text-brand-700 mb-3">خدمات گردشگری و سفر</h2>
+        <p class="text-gray-600 leading-8">در کنار معرفی اقامتگاه‌ها، وب‌سایت اطلاعاتی درباره تورهای گردشگری، خدمات حمل‌ونقل و درخواست‌های رزرو گروهی ارائه می‌کند. جزئیات اجرایی، قیمت و امکان ارائه هر خدمت باید هنگام ثبت درخواست بررسی و تأیید شود.</p>
+        <a href="/tours/urmia-van-combined-tour/" class="inline-block mt-4 font-semibold text-brand-700 hover:underline">آشنایی با تور ارومیه به وان ←</a>
+      </div>
+    </section>
+
+    <section class="bg-sand-50 rounded-2xl p-6 md:p-8 mb-10">
+      <h2 class="text-xl font-bold text-brand-700 mb-4">فرایند پیگیری درخواست</h2>
+      <ol class="list-decimal pr-5 space-y-3 text-gray-700 leading-8">
+        <li>نام هتل یا خدمت موردنظر، تاریخ ورود و خروج و تعداد مسافران را اعلام کنید.</li>
+        <li>جزئیات، ظرفیت و نرخ قابل ارائه برای تاریخ درخواستی بررسی می‌شود.</li>
+        <li>پیش از پرداخت یا نهایی‌کردن رزرو، اطلاعات و شرایط به شما اعلام می‌شود تا با آگاهی تصمیم بگیرید.</li>
+      </ol>
+      <p class="text-sm text-gray-500 leading-7 mt-4">ارسال درخواست به‌تنهایی به معنی قطعی‌شدن رزرو نیست؛ قطعی‌شدن آن به تأیید ظرفیت و توافق نهایی بستگی دارد.</p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xl font-bold text-brand-700 mb-4">اطلاعات و راه‌های ارتباطی</h2>
+      <div class="bg-white border border-sand-200 rounded-2xl p-6">
+        <dl class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+          <div><dt class="text-gray-500 mb-1">نام مجموعه</dt><dd class="font-bold text-gray-900">{BUSINESS.name}</dd></div>
+          <div><dt class="text-gray-500 mb-1">تلفن دفتر</dt><dd><a href={`tel:${BUSINESS.phoneIntl}`} dir="ltr" class="font-bold text-brand-700">{BUSINESS.phoneDisplay}</a></dd></div>
+          <div><dt class="text-gray-500 mb-1">موبایل و واتساپ</dt><dd><a href={`https://wa.me/${BUSINESS.mobileIntl.replace('+', '')}`} dir="ltr" class="font-bold text-brand-700">{BUSINESS.mobileDisplay}</a></dd></div>
+          <div><dt class="text-gray-500 mb-1">نشانی دفتر</dt><dd class="font-semibold text-gray-900 leading-7">{BUSINESS.address}</dd></div>
+          <div class="md:col-span-2"><dt class="text-gray-500 mb-1">اطلاعات مجوز اعلام‌شده</dt><dd class="font-semibold text-gray-900 leading-7">{BUSINESS.license}</dd></div>
+        </dl>
+        <a href="/contact/" class="inline-flex mt-6 rounded-xl bg-teal-700 px-5 py-3 text-white font-bold hover:bg-teal-800 transition">مشاهده همه راه‌های تماس</a>
+      </div>
+    </section>
+
+    <nav class="text-sm text-gray-500" aria-label="مسیر صفحه">
+      <a href="/" class="text-brand-600 hover:underline">خانه</a>
+      <span class="mx-2">/</span>
+      <span>درباره آکای تراول</span>
+    </nav>
+  </article>
+</BaseLayout>
