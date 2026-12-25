@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { BLOG_POSTS } from '../../data/site';
+import { BLOG_POSTS, BUSINESS } from '../../data/site';
 import { BLOG_CONTENT } from '../../data/blog-content';
 
 export async function getStaticPaths() {
@@ -20,7 +20,7 @@ const articleSchema = {
   headline: post.title,
   description: post.description,
   image: post.image,
-  url: `https://hotelurmia.ir/blog/${post.slug}`,
+  url: `${BUSINESS.siteUrl}/blog/${post.slug}`,
   articleSection: post.category,
 };
 ---
