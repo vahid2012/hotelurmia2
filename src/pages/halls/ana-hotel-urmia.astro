@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ReservationButtons from '../../components/ReservationButtons.astro';
+import { BUSINESS } from '../../data/site';
 
 const title = 'سالن هتل آنا ارومیه | رزرو سالن رویداد';
 const description = 'رزرو سالن هتل آنا ارومیه برای برگزاری رویدادها و جلسات با آکای تراول.';
@@ -10,7 +11,7 @@ const venueSchema = {
   '@type': 'EventVenue',
   name: 'سالن هتل آنا ارومیه',
   address: { '@type': 'PostalAddress', addressLocality: 'ارومیه' },
-  url: 'https://hotelurmia.ir/halls/ana-hotel-urmia',
+  url: `${BUSINESS.siteUrl}/halls/ana-hotel-urmia`,
 };
 ---
 <BaseLayout title={title} description={description} path="/halls/ana-hotel-urmia" schema={venueSchema}>
