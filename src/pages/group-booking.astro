@@ -521,6 +521,18 @@ const schema = [serviceSchema, breadcrumbSchema, faqSchema];
   const form = document.querySelector<HTMLFormElement>('#group-booking-form');
   const errorBox = document.querySelector<HTMLElement>('#form-error');
 
+  // Preselect the hotel when a visitor arrives from a specific hotel page.
+  const requestedHotel = new URLSearchParams(window.location.search).get('hotel');
+  if (requestedHotel === 'jahangardi-urmia' && form) {
+    const detailsField = form.elements.namedItem('details') as HTMLTextAreaElement | null;
+    const hotelLevelField = form.elements.namedItem('hotelLevel') as HTMLSelectElement | null;
+    const hotelNote = 'هتل موردنظر: هتل جهانگردی ارومیه';
+    if (detailsField && !detailsField.value.includes(hotelNote)) {
+      detailsField.value = [hotelNote, detailsField.value].filter(Boolean).join('\n');
+    }
+    if (hotelLevelField) hotelLevelField.value = 'هتل چهار ستاره';
+  }
+
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
 
