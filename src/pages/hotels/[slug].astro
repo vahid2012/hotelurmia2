@@ -118,6 +118,11 @@ const breadcrumbSchema = {
 
           <div class="hero-actions">
             <a href="#reservation" class="primary-button">درخواست رزرو هتل</a>
+            {hotel.slug === 'jahangardi-urmia' && (
+              <a href="/group-booking?hotel=jahangardi-urmia#group-request" class="outline-button group-hero-button">
+                درخواست رزرو گروهی
+              </a>
+            )}
             <a href="/hotels" class="outline-button">مشاهده سایر هتل‌ها</a>
           </div>
 
@@ -144,6 +149,38 @@ const breadcrumbSchema = {
       <h2>معرفی {hotel.nameFa}</h2>
       <p>{content.intro}</p>
     </section>
+
+    {hotel.slug === 'jahangardi-urmia' && (
+      <section class="group-booking-promo" aria-labelledby="group-booking-title">
+        <div class="group-promo-inner">
+          <div class="group-promo-copy">
+            <span class="section-label">GROUP &amp; CORPORATE STAYS</span>
+            <h2 id="group-booking-title">رزرو گروهی هتل جهانگردی ارومیه</h2>
+            <p>
+              اگر برای شرکت، سازمان، هیئت تجاری، تور گردشگری، گروه آموزشی یا تیم ورزشی
+              به چند اتاق در هتل جهانگردی ارومیه نیاز دارید، درخواست گروه خود را ثبت کنید.
+              تعداد مسافران، اتاق‌های موردنیاز و تاریخ اقامت را اعلام کنید تا امکان هماهنگی
+              و شرایط رزرو بررسی شود.
+            </p>
+            <ul>
+              <li>مناسب برای درخواست‌های شرکتی، سازمانی و گروه‌های مسافرتی</li>
+              <li>امکان اعلام تعداد نفرات، تعداد اتاق و تاریخ ورود و خروج</li>
+              <li>بررسی ظرفیت و اعلام شرایط پس از دریافت اطلاعات درخواست</li>
+            </ul>
+            <a class="group-promo-link" href="/group-booking?hotel=jahangardi-urmia#group-request">
+              ثبت درخواست رزرو گروهی هتل جهانگردی
+              <span aria-hidden="true">←</span>
+            </a>
+            <small>ارسال درخواست به معنای تأیید ظرفیت یا نهایی شدن رزرو نیست.</small>
+          </div>
+          <div class="group-promo-aside">
+            <strong>برای استعلام دقیق‌تر</strong>
+            <span>تعداد مسافران، تعداد اتاق‌ها و تاریخ اقامت را در فرم وارد کنید.</span>
+            <a href="/group-booking?hotel=jahangardi-urmia#group-request">رفتن به فرم رزرو گروهی</a>
+          </div>
+        </div>
+      </section>
+    )}
 
     <!-- Hotel content sections -->
     <div class="content-section hotel-details">
@@ -431,6 +468,78 @@ const breadcrumbSchema = {
     line-height: 2.4;
   }
 
+  .group-booking-promo {
+    padding: 48px 24px;
+    background: #f0f7f5;
+    border-block: 1px solid #dceae5;
+  }
+
+  .group-promo-inner {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.5fr .7fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .group-promo-copy h2 {
+    margin: 0 0 12px;
+    color: #123f3c;
+    font-size: clamp(22px, 3vw, 29px);
+    line-height: 1.8;
+    font-weight: 900;
+  }
+
+  .group-promo-copy p, .group-promo-copy li {
+    color: #526663;
+    font-size: 13px;
+    line-height: 2.2;
+  }
+
+  .group-promo-copy ul {
+    margin: 12px 0 18px;
+    padding-inline-start: 22px;
+  }
+
+  .group-promo-link, .group-promo-aside a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 11px;
+    background: #0f766e;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .group-promo-copy small {
+    display: block;
+    margin-top: 12px;
+    color: #71837e;
+    font-size: 11px;
+  }
+
+  .group-promo-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px;
+    border: 1px solid #dceae5;
+    border-radius: 16px;
+    background: white;
+    color: #526663;
+    font-size: 13px;
+    line-height: 2;
+  }
+
+  .group-promo-aside strong { color: #123f3c; font-size: 16px; }
+  .group-promo-aside a { align-self: flex-start; }
+
   .detail-section {
     display: grid;
     grid-template-columns: 1fr .8fr;
@@ -677,6 +786,7 @@ const breadcrumbSchema = {
 
   @media (max-width: 800px) {
     .hero-inner { grid-template-columns: 1fr; }
+    .group-promo-inner { grid-template-columns: 1fr; }
     .hero-art { min-height: 220px; }
     .hero-art :global(svg) { max-height: 260px; }
     .reservation-inner { grid-template-columns: 1fr; }
